@@ -61,7 +61,6 @@ button{font-weight:500}
 button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;font-weight:600;padding:9px 18px}
 .bar{height:8px;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
 .bar i.w{background:var(--wn)}.bar i.o{background:var(--out)}
-.bar i.w{padding:0;max-width:none;margin:0}
 .r{padding:11px 0}.al{border-radius:14px}
 .sc svg{max-width:680px;margin:0 auto}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;font-size:28px;line-height:1;padding:0;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5}
@@ -102,6 +101,8 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 .sf{display:flex;gap:10px;margin-top:12px;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--cd);padding:10px 0 calc(18px + env(safe-area-inset-bottom,0px))}.sf .big{flex:1;padding:14px;font-size:15px;border-radius:14px}.sf .dbtn{color:var(--out);border-color:transparent;background:color-mix(in srgb,var(--out) 10%,transparent);border-radius:14px;padding:0 18px}
 .mrow{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;padding:14px 2px}.mrow:first-of-type{border-top:0}
 .mrow b{display:block;font-size:15px}.mrow small{color:var(--mu)}.mrow i{font-style:normal;color:var(--mu);font-size:22px}.mrow.on b{color:var(--ac)}
+.mrow>span{flex:1;min-width:0}.mrow .mi{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac);margin-right:12px;flex:none;font-size:0}.mi svg{min-width:0;width:20px;height:20px}
+#nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}#nav svg{min-width:0;width:17px;height:17px;flex:none}
 
 .ins{margin:0;padding-left:18px;line-height:1.7}.ins li::marker{color:var(--ac)}.ins b.out{color:var(--out)}.ins b.in{color:var(--in)}
 .dh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:14px 0 4px}.dh:first-child{padding-top:0}.dh+.r{border-top:0}
@@ -116,7 +117,6 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 #app[data-tab=sch] .hero{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
 #app[data-tab=acc] .hero{background:linear-gradient(135deg,#0e5f78,#0f8aa8)}
 #app[data-tab=goals] .hero{background:linear-gradient(135deg,#b93a0b,#d9530f)}
-#app[data-tab=tax] .hero{background:linear-gradient(135deg,#9d174d,#c0267a)}
 #app[data-tab=year] .hero{background:linear-gradient(135deg,#334155,#52627a)}
 @media(max-width:700px){.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.top .brand{min-width:0;gap:10px}.top .brand>div{min-width:0}.top .brand h1{font-size:18px}.top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .top .tl{display:flex!important;flex-wrap:nowrap!important;gap:6px}.top .tgl{width:36px;height:36px}.top .pk button{padding:9px 7px}.top .pk .pl{min-width:0;padding:9px 2px;font-size:13.5px;max-width:132px;overflow:hidden;text-overflow:ellipsis}}
@@ -125,8 +125,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 .lkb{display:flex;flex-direction:column;align-items:center;gap:10px;width:280px;text-align:center}.lkb b{font-size:16px}
 .lkd{display:flex;gap:14px;margin:6px 0}.lkd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac)}.lkd i.on{background:var(--ac)}
 .lkm{color:var(--out);margin:0;min-height:20px;font-size:13px}
-.lkp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.lkp button{height:62px;border-radius:50%;font-size:22px;font-weight:500;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh)}.lkf{display:flex;align-items:center;gap:8px;margin-top:8px;border:0;background:none;color:var(--ac);font-weight:600;padding:10px 14px}.lkf svg{min-width:0;width:22px}
-.lkp .lkx{background:none;border:0;box-shadow:none;font-size:14px;color:var(--mu)}
+.lkp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.lkp button{height:62px;border-radius:50%;font-size:22px;font-weight:500;background:var(--cd);border:1px solid var(--bd);box-shadow:var(--sh)}.lkp .lkx{background:none;border:0;box-shadow:none;font-size:14px;color:var(--mu)}
 #app.tin>*{animation:fi .24s ease both}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -185,8 +184,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fn{font-size:12px;color:var(--mu);margin:14px 0 0;line-height:1.5}.fn:empty{display:none}
 .ci svg{min-width:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tg .ci,.al .ci{width:18px;height:18px;border-radius:6px;margin-right:4px}.tg .ci svg,.al .ci svg{width:11px;height:11px}
-.ck{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;cursor:pointer}.ck input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--ac)}
-.rkb{border:1px solid var(--bd)}.rkb.on{color:var(--in);border-color:var(--in);background:color-mix(in srgb,var(--in) 12%,transparent)}
 .sa{display:flex;gap:8px;margin-top:10px}.sa button{padding:6px 12px;font-size:13px}.sa .x{margin-left:auto;border:1px solid var(--bd);color:var(--out)}
 </style></head><body><div class="w">
 <div class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 40" width="40" height="40" aria-label="Poketlah"><g transform="scale(.41667)"><rect width="96" height="96" rx="24" fill="#202FA5"/><path d="M20 26H76V56C76 71 64 82 48 82C32 82 20 71 20 56Z" fill="#ffffff"/><line x1="28" y1="33" x2="68" y2="33" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M37 71V43H49A9 9 0 0 1 49 61H37" fill="none" stroke="#202FA5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="71" r="4" fill="#fbbf24"/></g></svg><div><h1>Poketlah</h1><small>Every ringgit counts</small></div></div><span class="tl"><button type="button" class="tgl" id="thb" aria-label="Change theme" onclick="cycTheme()"></button><div class="pk"><button type="button" aria-label="Previous period" onclick="pmove(-1)">&#8249;</button><button type="button" class="pl" id="plab" onclick="ptoggle()"></button><button type="button" aria-label="Next period" onclick="pmove(1)">&#8250;</button></div><button type="button" class="rb" onclick="rep()">Report</button></span></div><div class="pop" id="pop"></div>
@@ -199,7 +196,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </div>
-<p class="ver">Version 3.2 (Build 021226)</p>
+<p class="ver">Version 3 (Build 021226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -378,10 +375,10 @@ function contrib(id){const v=amtV($("#c_"+id).value);if(isNaN(v))return;const g=
 function delGoal(id){if(confirm("Delete this goal?")){S.goals=S.goals.filter(x=>x.id!=id);save();render()}}
 function fcat(){$("#fc").innerHTML=opts(F.t)}
 function saveTx(){const a=amtV($("#fa").value),d=$("#fd").value;if(!(a>0)||!d){const e=$("#fe");if(e)e.textContent="Enter an amount and a date.";return}
-const o={t:F.t,a,c:$("#fc").value,d,n:$("#fn")?$("#fn").value.trim():"",l:[...LS],ac:$("#fk")?$("#fk").value:""};if(F.t=="e"&&$("#fr")){o.tr=$("#fr").value;o.rk=$("#frk").checked}else{o.tr="";o.rk=false}if(!o.tr){delete o.tr;delete o.rk}
+const o={t:F.t,a,c:$("#fc").value,d,n:$("#fn")?$("#fn").value.trim():"",l:[...LS],ac:$("#fk")?$("#fk").value:""};
 if(!ed&&S.tx.some(z=>z.d==o.d&&z.a==o.a&&z.c==o.c&&z.t==o.t)&&!confirm("A transaction with the same date, amount and category already exists. Add anyway?"))return;
 if(ed)Object.assign(S.tx.find(z=>z.id==ed),o);else S.tx.push({id:uid(),...o});
-if(ed&&!o.tr){const z=S.tx.find(q=>q.id==ed);if(z){delete z.tr;delete z.rk}}ed=null;S.la=o.ac;F={t:o.t,d,k:o.ac};save();if(RG?(d<RG.f||d>RG.t):d.slice(0,7)!=mo){RG=null;mo=d.slice(0,7)}closeSheet();render();toast(o.t=="i"?"Income added":"Expense added")}
+ed=null;S.la=o.ac;F={t:o.t,d,k:o.ac};save();if(RG?(d<RG.f||d>RG.t):d.slice(0,7)!=mo){RG=null;mo=d.slice(0,7)}closeSheet();render();toast(o.t=="i"?"Income added":"Expense added")}
 function sheetDel(){const id=ed;closeSheet();delTx(id)}
 function delTx(id){const x=S.tx.find(z=>z.id==id);S.tx=S.tx.filter(z=>z.id!=id);save();render();toast('Transaction deleted','Undo',()=>{S.tx.push(x);save();render()})}
 function addSch(){const a=amtV($("#sa").value),n=$("#sn").value.trim(),s=$("#ss").value;if(!(a>0)||!n||!s)return alert("Enter a name, amount and first date.");if(SF.t=="t"&&(!$("#sfa").value||$("#sfa").value==$("#sfb").value))return alert("Choose two different accounts.");
@@ -392,7 +389,7 @@ async function dl(name,data){try{const d=await claude.use("downloads");if(!d)thr
 const expJ=()=>{try{localStorage.setItem("lastBk",Date.now())}catch(e){}dl("budget-backup.json",JSON.stringify(S,null,1));setTimeout(render,400)};
 const expC=()=>dl("transactions.csv",["Date,Type,Category,Amount,Labels",...S.tx.filter(x=>x.t!="t").sort((a,b)=>a.d<b.d?-1:1).map(x=>[x.d,x.t=="i"?"Income":"Expense",'"'+x.c.replace(/"/g,'""')+'"',x.a,'"'+lbS(x).replace(/"/g,'""')+'"'].join(","))].join("\n"));
 function impJ(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.tx))throw 0;
-if(confirm("Replace current data with this backup?")){S={tx:o.tx,bud:o.bud||{},sch:o.sch||[],cats:o.cats,goals:o.goals,byr:o.byr,acc:o.acc,lb:o.lb,tax:o.tax};applyCats();save();render()}}catch(e){alert("Not a valid backup file.")}};r.readAsText(f)}
+if(confirm("Replace current data with this backup?")){S={tx:o.tx,bud:o.bud||{},sch:o.sch||[],cats:o.cats,goals:o.goals,byr:o.byr,acc:o.acc,lb:o.lb};applyCats();save();render()}}catch(e){alert("Not a valid backup file.")}};r.readAsText(f)}
 const TP={'Left to spend':'Your total budget limits, minus everything spent so far, minus scheduled bills still due this month. The bar shows how much of the budget is already spent or committed.','Income':'Total income recorded in the selected month, including scheduled income that has already posted.',
 'Expenses':'Total spending recorded in the selected month. Transfers between accounts are not counted.',
 'Net savings':'Income minus expenses. Positive means you saved money; negative means you spent more than you earned.',
@@ -448,21 +445,23 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});window.add
 
 /* sheet + bottom bar */
 const NIc={dash:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',tx:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',bud:'<path d="M21 12A9 9 0 1 1 12 3"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>',more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const MORE=[['sch','Scheduled','Bills, loans and salary that post automatically'],['acc','Accounts','Cash, bank, cards and net worth'],['goals','Goals','Savings targets'],['lbl','Labels','Rename, delete and see totals per label'],['tax','Tax relief','LHDN reliefs, receipts and tax estimate'],['year','Year','Full-year overview']];
+const NI2={sch:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',acc:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',lbl:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',year:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',review:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',rep:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};Object.assign(NIc,NI2);
+const mi=k=>`<i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIc[k]}</svg></i>`;
+const MORE=[['sch','Scheduled','Bills, loans and salary that post automatically'],['acc','Accounts','Cash, bank, cards and net worth'],['goals','Goals','Savings targets'],['lbl','Labels','Rename, delete and see totals per label'],['year','Year','Full-year overview']];
 function go(k){tab=k;ed=null;es=null;closeSheet();render();scrollTo(0,0)}
 function bnav(){const b=(k,l)=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc[k]}</svg><span>${l}</span></button>`;
 $('#bnav').innerHTML=b('dash','Home')+b('tx','Activity')+'<button class="add" aria-label="Add transaction" onclick="openTx()">+</button>'+b('bud','Budget')+`<button class="${MORE.some(m=>m[0]==tab)?'on':''}" onclick="openMore()">${upcoming().some(u=>u.d<=addDays(TODAY,3))?'<i class="bdg"></i>':''}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc.more}</svg><span>More</span></button>`}
 function showSheet(h){$('#sheet').innerHTML=h;$('#ov').classList.add('open');$('#sheet').classList.add('open')}
 function closeSheet(){$('#ov').classList.remove('open');$('#sheet').classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
-function openMore(){showSheet(`<div class="sh-h"><b>More</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>${MORE.map(m=>`<button type="button" class="mrow ${tab==m[0]?'on':''}" onclick="go('${m[0]}')"><span><b>${m[1]}</b><small>${m[2]}</small></span><i>&#8250;</i></button>`).join('')}<button type="button" class="mrow" onclick="lkMenu()"><span><b>App lock</b><small>${lkGet()?"On · change or turn off":"Off · protect with a PIN"}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="openReview(mo)"><span><b>Month in review</b><small>Summary of ${mfull(mo)}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();rep()"><span><b>Report</b><small>Download a printable report for this period</small></span><i>&#8250;</i></button>`)}
+function openMore(){showSheet(`<div class="sh-h"><b>More</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>${MORE.map(m=>`<button type="button" class="mrow ${tab==m[0]?'on':''}" onclick="go('${m[0]}')">${mi(m[0])}<span><b>${m[1]}</b><small>${m[2]}</small></span><i>&#8250;</i></button>`).join('')}<button type="button" class="mrow" onclick="lkMenu()">${mi('lock')}<span><b>App lock</b><small>${lkGet()?"On · change or turn off":"Off · protect with a PIN"}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="openReview(mo)">${mi('review')}<span><b>Month in review</b><small>Summary of ${mfull(mo)}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();rep()">${mi('rep')}<span><b>Report</b><small>Download a printable report for this period</small></span><i>&#8250;</i></button>`)}
 function catsFor(t){const L=t=='i'?CI:CE,rec=[];for(let i=S.tx.length-1;i>=0&&rec.length<L.length&&i>S.tx.length-250;i--){const c=S.tx[i].c;if(S.tx[i].t==t&&L.includes(c)&&!rec.includes(c))rec.push(c)}return[...rec,...L.filter(c=>!rec.includes(c))]}
 function openTx(id){ed=id||null;LM=false;const x=ed?S.tx.find(z=>z.id==ed):null;LS=x?[...(x.l||[])]:[];
-if(x)F={t:x.t,d:x.d,c:x.c,a:x.a,n:x.n,w:x.w,k:x.ac,tr:x.tr||'',rk:!!x.rk};else F={t:F.t=='i'?'i':'e',d:TODAY,k:F.k||S.la};
+if(x)F={t:x.t,d:x.d,c:x.c,a:x.a,n:x.n,w:x.w,k:x.ac};else F={t:F.t=='i'?'i':'e',d:TODAY,k:F.k||S.la};
 txSheet();setTimeout(()=>{const a=$('#fa');if(a&&!ed)a.focus()},280)}
 const amtV=v=>parseFloat(String(v).replace(/,/g,"")),fmtA=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function amtIn(el){const ng=el.dataset.neg&&/^\s*-/.test(el.value),d=el.value.replace(/\D/g,"").slice(0,9).replace(/^0+/,"");el.value=d?(ng?"-":"")+fmtA(parseInt(d,10)/100):(ng?"-":"")}
-function snap(){const g=i=>{const e=$('#'+i);return e?e.value:undefined};const a=g('fa');F.a=a===''?undefined:a;F.d=g('fd')||F.d;if(g('fn')!==undefined)F.n=g('fn');if(g('fw')!==undefined)F.w=g('fw');if(g('fk')!==undefined)F.k=g('fk');if(g('fr')!==undefined)F.tr=g('fr');const rk=$('#frk');if(rk)F.rk=rk.checked}
+function snap(){const g=i=>{const e=$('#'+i);return e?e.value:undefined};const a=g('fa');F.a=a===''?undefined:a;F.d=g('fd')||F.d;if(g('fn')!==undefined)F.n=g('fn');if(g('fw')!==undefined)F.w=g('fw');if(g('fk')!==undefined)F.k=g('fk')}
 function stype2(t){snap();if(F.t!=t){F.t=t;F.c=undefined}txSheet()}
 function pickCv(c){F.c=c;$('#fc').value=c;document.querySelectorAll('.chip[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==c))}
 function pickC(b){pickCv(b.dataset.c)}
@@ -480,7 +479,7 @@ ${!x&&RC.length?`<div class="lb" style="margin-top:12px">Recent</div><div class=
 <div class="lb">Category</div><div class="chips">${L.map(c=>`<button type="button" class="chip ${c==F.c?'on':''}" data-c="${esc(c)}" onclick="pickC(this)">${cic(c)}<span>${esc(c)}</span></button>`).join('')}</div><input type="hidden" id="fc" value="${esc(F.c)}">
 <div class="lb">Date</div><div class="chips"><button type="button" class="chip" data-d="${TODAY}" onclick="setD('${TODAY}')">Today</button><button type="button" class="chip" data-d="${yd}" onclick="setD('${yd}')">Yesterday</button><input id="fd" type="date" class="dp" value="${F.d}" onchange="dsync()"></div>
 <div id="lbx">${lbHtml()}</div>
-${(x&&x.n)||S.acc.length||t=='e'?`<details class="md" ${x||F.tr?'open':''}><summary>More details</summary><div class="f" style="margin-top:10px">${x&&x.n?`<div><label>Note (old)</label><input id="fn" value="${esc(F.n||x.n)}"></div>`:''}${S.acc.length?`<div><label>Account</label><select id="fk">${accOpts(F.k,1)}</select></div>`:''}${t=='e'?`<div><label>Tax relief</label><select id="fr"><option value="">Not a tax relief</option>${TR.map(r=>`<option value="${r[0]}" ${F.tr==r[0]?'selected':''}>${esc(r[2])}</option>`).join('')}</select></div>`:''}</div>${t=='e'?`<label class="ck"><input type="checkbox" id="frk" ${F.rk?'checked':''}> Receipt or e-invoice kept</label>`:''}</details>`:''}
+${(x&&x.n)||S.acc.length?`<details class="md" ${x?'open':''}><summary>More details</summary><div class="f" style="margin-top:10px">${x&&x.n?`<div><label>Note (old)</label><input id="fn" value="${esc(F.n||x.n)}"></div>`:''}${S.acc.length?`<div><label>Account</label><select id="fk">${accOpts(F.k,1)}</select></div>`:''}</div></details>`:''}
 <p class="pe" id="fe"></p>
 <div class="sf"><button type="button" class="p big" onclick="saveTx()">${x?'Save changes':t=='i'?'Add income':'Add expense'}</button>${x?'<button type="button" class="dbtn" onclick="sheetDel()">Delete</button>':''}</div>`);dsync()}
 
@@ -522,28 +521,20 @@ function bkLater(){try{localStorage.setItem("bkSnooze",Date.now()+7*864e5)}catch
 function lkGet(){try{return JSON.parse(localStorage.getItem("plock")||"null")}catch(e){return null}}
 async function lkHash(pin,salt){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;const t=salt+":"+pin;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return"f"+h}}
 let LK={m:"",p:"",first:"",fail:0,until:0,msg:""};
-function lkShow(m){LK={...LK,m,p:"",first:"",msg:""};let o=$("#lock");if(!o){o=document.createElement("div");o.id="lock";document.body.appendChild(o)}o.style.display="flex";lkDraw();if(m=="unlock"&&lkBio())setTimeout(lkBioGo,350)}
+function lkShow(m){LK={...LK,m,p:"",first:"",msg:""};let o=$("#lock");if(!o){o=document.createElement("div");o.id="lock";document.body.appendChild(o)}o.style.display="flex";lkDraw()}
 function lkHide(){const o=$("#lock");if(o)o.style.display="none"}
 function lkDraw(){const T={unlock:"Enter your PIN",set1:"Choose a 4-digit PIN",set2:"Confirm your PIN",off:"Enter your PIN to turn off app lock",chg:"Enter your current PIN"}[LK.m];
-$("#lock").innerHTML=`<div class="lkb"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#202FA5"/><path d="M8 11H32V23C32 30 27 34 20 34C13 34 8 30 8 23Z" fill="#fff"/></svg><b>${T}</b><div class="lkd">${[0,1,2,3].map(i=>`<i class="${i<LK.p.length?"on":""}"></i>`).join("")}</div><p class="lkm">${LK.msg||"&nbsp;"}</p><div class="lkp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="lkKey('${n}')">${n}</button>`).join("")}<button type="button" class="lkx" onclick="${LK.m=="unlock"?"lkForgot()":"lkCancel()"}">${LK.m=="unlock"?"Forgot?":"Cancel"}</button><button type="button" onclick="lkKey('0')">0</button><button type="button" class="lkx" onclick="lkKey('b')">&#9003;</button></div>${LK.m=="unlock"&&lkBio()?`<button type="button" class="lkf" onclick="lkBioGo()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 21A12 12 0 0 0 9 14v-2a3 3 0 0 1 6 0v1.5"/><path d="M15 17.5c-.2 1.3-.6 2.5-1.1 3.5"/><path d="M5.5 17A11 11 0 0 0 6 14v-2a6 6 0 0 1 10.5-4"/><path d="M18 11.5V14c0 1-.1 2-.3 3"/><path d="M4.3 9.5A9 9 0 0 1 19 6.5"/></svg>Use fingerprint</button>`:""}</div>`}
+$("#lock").innerHTML=`<div class="lkb"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#202FA5"/><path d="M8 11H32V23C32 30 27 34 20 34C13 34 8 30 8 23Z" fill="#fff"/></svg><b>${T}</b><div class="lkd">${[0,1,2,3].map(i=>`<i class="${i<LK.p.length?"on":""}"></i>`).join("")}</div><p class="lkm">${LK.msg||"&nbsp;"}</p><div class="lkp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="lkKey('${n}')">${n}</button>`).join("")}<button type="button" class="lkx" onclick="${LK.m=="unlock"?"lkForgot()":"lkCancel()"}">${LK.m=="unlock"?"Forgot?":"Cancel"}</button><button type="button" onclick="lkKey('0')">0</button><button type="button" class="lkx" onclick="lkKey('b')">&#9003;</button></div></div>`}
 function lkCancel(){lkHide()}
-function lkForgot(){if(confirm("Reset app lock? This erases the data stored on this device (data kept in your account or a backup file is not affected).")){try{localStorage.removeItem("plock");localStorage.removeItem("plockb");localStorage.removeItem("bud1")}catch(e){}location.reload()}}
+function lkForgot(){if(confirm("Reset app lock? This erases the data stored on this device (data kept in your account or a backup file is not affected).")){try{localStorage.removeItem("plock");localStorage.removeItem("bud1")}catch(e){}location.reload()}}
 async function lkKey(k){if(Date.now()<LK.until)return;if(k=="b")LK.p=LK.p.slice(0,-1);else if(LK.p.length<4)LK.p+=k;LK.msg="";lkDraw();if(LK.p.length<4)return;
 const cur=lkGet(),pin=LK.p;
 if(LK.m=="set1"){LK.first=pin;LK.p="";LK.m="set2";return lkDraw()}
 if(LK.m=="set2"){if(pin!=LK.first){LK.m="set1";LK.p="";LK.msg="PINs did not match. Try again.";return lkDraw()}const salt=Math.random().toString(36).slice(2),h=await lkHash(pin,salt);try{localStorage.setItem("plock",JSON.stringify({s:salt,h}))}catch(e){}lkHide();toast("App lock is on");return}
 const ok=cur&&await lkHash(pin,cur.s)==cur.h;
-if(ok){LK.fail=0;if(LK.m=="off"){try{localStorage.removeItem("plock");localStorage.removeItem("plockb")}catch(e){}lkHide();toast("App lock is off")}else if(LK.m=="chg"){LK.m="set1";LK.p="";LK.msg="";lkDraw()}else lkHide();return}
+if(ok){LK.fail=0;if(LK.m=="off"){try{localStorage.removeItem("plock")}catch(e){}lkHide();toast("App lock is off")}else if(LK.m=="chg"){LK.m="set1";LK.p="";LK.msg="";lkDraw()}else lkHide();return}
 LK.fail++;LK.p="";if(LK.fail>=5){LK.until=Date.now()+30000;LK.fail=0;LK.msg="Too many tries. Wait 30 seconds."}else LK.msg="Wrong PIN";lkDraw()}
-function lkMenu(){const on=!!lkGet();showSheet(`<div class="sh-h"><b>App lock</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div><p class="mu" style="margin-top:0">Asks for your fingerprint or a 4-digit PIN when you open Poketlah or come back to it after a minute. It keeps people out of the screen; it does not encrypt your data.</p>${on?`${BIOK?`<button type="button" class="mrow" onclick="lkBioTgl()"><span><b>Fingerprint unlock</b><small>${lkBio()?"On · tap to turn off":"Off · tap to set up"}</small></span><i>&#8250;</i></button>`:`<p class="mu" style="margin:4px 0 8px"><small>Fingerprint unlock is not available in this browser. Open the installed app on your phone.</small></p>`}<button type="button" class="mrow" onclick="closeSheet();lkShow('chg')"><span><b>Change PIN</b></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();lkShow('off')"><span><b>Turn off app lock</b></span><i>&#8250;</i></button>`:`<button type="button" class="mrow" onclick="closeSheet();lkShow('set1')"><span><b>Set a PIN</b></span><i>&#8250;</i></button>`}`)}
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),ub64=x=>Uint8Array.from(atob(x.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-let BIOK=false,BIOB=false;(async()=>{try{BIOK=!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){}})();
-function lkBio(){try{return BIOK&&!!localStorage.getItem("plockb")}catch(e){return false}}
-async function lkBioTgl(){if(lkBio()){try{localStorage.removeItem("plockb")}catch(e){}closeSheet();toast("Fingerprint unlock is off");return}
-try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Poketlah"},user:{id:rnd(16),name:"poketlah",displayName:"Poketlah app lock"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
-if(!c)throw 0;localStorage.setItem("plockb",b64u(c.rawId));closeSheet();toast("Fingerprint unlock is on")}catch(e){toast(e&&e.name=="NotAllowedError"?"Fingerprint setup was cancelled":"Couldn't set up fingerprint on this device")}}
-async function lkBioGo(){if(BIOB||!lkBio())return;BIOB=true;try{const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:ub64(localStorage.getItem("plockb")),transports:["internal"]}],userVerification:"required",timeout:60000}});
-const f=a&&new Uint8Array(a.response.authenticatorData)[32];if(f&1&&f&4){LK.fail=0;lkHide()}else{LK.msg="Fingerprint not verified. Use your PIN.";lkDraw()}}catch(e){if(e&&e.name!="NotAllowedError"&&e.name!="AbortError"){LK.msg="Fingerprint unavailable. Use your PIN.";lkDraw()}}finally{BIOB=false}}
+function lkMenu(){const on=!!lkGet();showSheet(`<div class="sh-h"><b>App lock</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div><p class="mu" style="margin-top:0">Asks for a 4-digit PIN when you open Poketlah or come back to it after a minute. It keeps people out of the screen; it does not encrypt your data.</p>${on?`<button type="button" class="mrow" onclick="closeSheet();lkShow('chg')"><span><b>Change PIN</b></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();lkShow('off')"><span><b>Turn off app lock</b></span><i>&#8250;</i></button>`:`<button type="button" class="mrow" onclick="closeSheet();lkShow('set1')"><span><b>Set a PIN</b></span><i>&#8250;</i></button>`}`)}
 let lkT=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)lkT=Date.now();else if(lkGet()&&lkT&&Date.now()-lkT>60000)lkShow("unlock")});
 
 /* edit accounts & goals */
@@ -585,101 +576,9 @@ function lbAdd(){const i=$("#lbn"),v=i.value.trim().replace(/\s+/g," ").slice(0,
 S.lb=S.lb||[];if(!S.lb.includes(f))S.lb.push(f);if(!LS.includes(f))LS=[...LS,f];save();lbRe();const n=$("#lbn");if(n)n.focus()}
 function delLabel(l){const n=S.tx.filter(x=>(x.l||[]).includes(l)).length;if(!confirm('Remove the label "'+l+'"'+(n?" from "+n+" transaction"+(n>1?"s":""):"")+"?"))return;
 S.lb=(S.lb||[]).filter(z=>z!=l);S.tx.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});LS=LS.filter(z=>z!=l);save();lbRe();render()}
-/* tax relief organizer — LHDN resident individual, YA 2026 limits */
-const TGR=[['epf','EPF (KWSP)',4000],['life','Life insurance & takaful',3000],['edmi','Education & medical insurance',4000],['prs','PRS & deferred annuity',3000],['socso','SOCSO (PERKESO)',350],['med','Medical: self, spouse, child',10000],['par','Medical & care: parents',8000],['lst','Lifestyle',2500],['spt','Sports',1000],['edu','Education fees (self)',7000],['cc','Childcare & kindergarten',3000],['sspn','SSPN',8000],['bf','Breastfeeding equipment',1000],['ev','EV charger, composter, CCTV',2500],['tour','Tourist & arts entry',1000],['house','First-home loan interest',7000],['oku','Disability equipment',6000]];
-const TR=[['epf','epf','EPF contributions',4000],['life','life','Life insurance / takaful premiums',3000],['edmi','edmi','Education or medical insurance premiums',4000],['prs','prs','PRS / deferred annuity',3000],['socso','socso','SOCSO employee contribution',350],
-['med','med','Medical treatment, serious illness, fertility',10000],['med_vac','med','Vaccination',1000],['med_den','med','Dental treatment',1000],['med_chk','med','Check-up, screening, mental health, self-test kit',1000],['med_ld','med','Child learning disability support',10000],
-['par','par','Parents: treatment, dental, special needs, carer',8000],['par_chk','par','Parents: check-up & vaccination',1000],['lst','lst','Books, phone, computer, tablet, internet',2500],['spt','spt','Sports equipment, gym, facility fees',1000],
-['edu','edu','Tertiary, Masters or PhD fees',7000],['edu_up','edu','Upskilling / self-improvement course',2000],['cc','cc','Childcare or kindergarten fees',3000],['sspn','sspn','SSPN net deposit',8000],['bf','bf','Breastfeeding equipment',1000],
-['ev','ev','EV charger, composter, food waste grinder, CCTV',2500],['tour','tour','Tourist attraction / arts entry fees',1000],['house','house','First-home loan interest',7000],['oku','oku','Supporting equipment (disabled)',6000],['zakat','zakat','Zakat / fitrah (rebate)',1e12],['umrah','umrah','Departure levy: umrah / pilgrimage (rebate)',1e12]];
-const TB=[[5000,0],[20000,.01],[35000,.03],[50000,.06],[70000,.11],[100000,.19],[400000,.25],[600000,.26],[2000000,.28],[Infinity,.3]];
-const CTR={'Insurance':['life','edmi'],'Health':['med','med_chk','med_den','med_vac','par'],'Education':['edu','edu_up','lst','cc'],'Family & Kids':['cc','sspn','bf'],'Savings & Investment':['prs','sspn']},
-RXT=[[/zakat|fitrah/,'zakat'],[/gym|badminton|futsal|decathlon|sport|swim|marathon|run /,'spt'],[/\bprs\b/,'prs'],[/sspn/,'sspn'],[/takaful|prudential|aia|great eastern|allianz|etiqa|zurich|insuran/,'life'],[/tadika|taska|nursery|kindergarten|daycare|childcare|transit|after.?school/,'cc'],[/unifi|maxis|celcom|digi|time fibre|internet|fibre|laptop|phone|tablet|ipad|book|kinokuniya|popular|mph/,'lst'],[/dental|dentist|klinik pergigian/,'med_den'],[/vaksin|vaccin/,'med_vac'],[/check.?up|screening|medical exam|pemeriksaan/,'med_chk'],[/socso|perkeso/,'socso'],[/\bepf\b|kwsp/,'epf'],[/cctv|composter|ev charg/,'ev'],[/zoo|aquaria|museum|theme park|muzium/,'tour'],[/umrah|departure levy|haji|hajj/,'umrah']];
-const trR=k=>TR.find(r=>r[0]==k),trName=k=>{const r=trR(k);return r?r[2]:k},tgName=g=>{const r=TGR.find(z=>z[0]==g);return r?r[1]:g};
-function tY(y){S.tax=S.tax||{};return S.tax[y]=S.tax[y]||{inc:null,pcb:null,sp:0,k1:0,k2:0,m:[],nx:[]}}
-function ttx(c){let t=0,lo=0;for(const[hi,r]of TB){if(c<=lo)break;t+=(Math.min(c,hi)-lo)*r;lo=hi}return Math.round(t*100)/100}
-const tPay=(c,sp)=>c<=35000?Math.max(ttx(c)-400-(sp?400:0),0):ttx(c),incY=y=>sum(S.tx.filter(x=>x.t=="i"&&x.d.startsWith(y)));
-function tClaims(y){const o=[];S.tx.forEach(x=>{if(x.t=="e"&&x.tr&&x.d.startsWith(y))o.push({id:x.id,k:x.tr,a:x.a,d:x.d,n:lbS(x)||x.c,rk:!!x.rk,tx:1})});tY(y).m.forEach(m=>o.push(m));return o.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
-function tCalc(y){const T=tY(y),C=tClaims(y),by={},raw={},grp={};C.forEach(c=>by[c.k]=(by[c.k]||0)+c.a);
-TR.forEach(([k,g,,cap])=>{if(!by[k])return;raw[g]=(raw[g]||0)+by[k];grp[g]=(grp[g]||0)+Math.min(by[k],cap)});
-const cap=g=>g=="house"&&T.hb?5000:(TGR.find(z=>z[0]==g)||[0,0,0])[2];TGR.forEach(([g])=>{if(grp[g]>cap(g))grp[g]=cap(g)});
-const zk=by.zakat||0,um=by.umrah||0,zak=zk+um;["zakat","umrah"].forEach(k=>{delete grp[k];delete raw[k]});
-const J=T.sp==2,n=k=>Math.max(0,+T[k]||0),fxl=[["Individual",9000]];if(T.od)fxl.push(["Disabled individual (OKU)",7000]);
-if(T.sp)fxl.push([J?"Spouse (joint assessment)":"Spouse with no income",4000]);if(T.sp&&T.sd)fxl.push(["Disabled spouse (OKU)",6000]);
-[["k1","Child under 18 / A-Level",2000],["k2","Child 18+ in diploma / degree",8000],["k3","Disabled child",8000],["k4","Disabled child in diploma / degree",16000]].forEach(([k,l,a])=>{if(n(k))fxl.push([l+" × "+n(k),a*n(k)])});
-const fx=fxl.reduce((a,b)=>a+b[1],0),cl=Object.values(grp).reduce((a,b)=>a+b,0),own=T.inc!=null?T.inc:incY(y),inc=own+(J?n("si"):0),
-pcb=T.pcb!=null||(J&&T.spc)?(+T.pcb||0)+(J?n("spc"):0):null,
-c0=Math.max(inc-fx,0),ch=Math.max(inc-fx-cl,0),sv=tPay(c0,T.sp)-tPay(ch,T.sp),pay=Math.max(tPay(ch,T.sp)-zak,0);
-return{C,by,raw,grp,zak,zk,um,fx,fxl,cl,inc,pcb,J,ch,sv,pay,cap,usedTx:T.inc==null,nr:C.filter(c=>!c.rk).length}}
-function tSug(x){const t=(lbS(x)+" "+x.c).toLowerCase(),r=[];RXT.forEach(([re,k])=>{if(re.test(t)&&!r.includes(k))r.push(k)});(CTR[x.c]||[]).forEach(k=>{if(!r.includes(k))r.push(k)});return r}
-let TSA=false,TSN=false;const kfm=n=>"RM"+Number(n).toLocaleString("en-MY");
-function taxv(){const y=mo.slice(0,4),T=tY(y),R=tCalc(y),sg=S.tx.filter(x=>x.t=="e"&&!x.tr&&x.d.startsWith(y)&&!T.nx.includes(x.id)&&tSug(x).length).sort((a,b)=>a.d<b.d?1:-1),
-bal=R.pcb!=null&&R.inc?R.pcb-R.pay:null,ON=TSN,v=n=>n!=null?fmtA(n):"";
-const gr=TGR.map(([g,n])=>{const cap=R.cap(g);const a=R.grp[g]||0,rw=R.raw[g]||0,k0=TR.find(r=>r[1]==g)[0];return{g,n,cap,a,rw,k0}}),on=gr.filter(z=>z.rw>0),off=gr.filter(z=>!z.rw);
-const row=z=>{const p=z.a/z.cap*100,ov=z.rw-z.a;return`<button type="button" class="bq" onclick="openClaim({k:'${z.k0}'})"><div class="bqh"><span>${esc(z.n)}</span><span style="white-space:nowrap"><b>${fm(z.a)}</b> <small>/ ${kfm(z.cap)}</small></span></div><div class="bar"><i class="${p>=100?"w":""}" style="width:${Math.min(p,100)}%"></i></div><small class="${ov>0?"out":"mu"}">${p>=100?"Maxed":fm(z.cap-z.a)+" left"}${ov>0.005?" · "+fm(ov)+" above the limit won't count":""}</small></button>`};
-const crow=c=>`<div class="r"><span>${esc(c.n)}<br><small>${dlab(c.d)} · ${esc(trName(c.k))}</small><br><button type="button" class="lt rkb ${c.rk?"on":""}" onclick="tRk('${c.id}',${c.tx?1:0})">${c.rk?"Receipt kept ✓":"No receipt yet"}</button></span><span style="white-space:nowrap"><b>${fm(c.a)}</b> <button class="x e" aria-label="Edit" onclick="openClaim({${c.tx?"tx":"id"}:'${c.id}'})">✎</button>${c.tx?"":`<button class="x" aria-label="Delete" onclick="tDel('${c.id}')">✕</button>`}</span></div>`;
-const srow=x=>`<div class="r"><span>${cic(x.c)} ${esc(lbS(x)||x.c)}<br><small>${dlab(x.d)} · maybe ${esc(trName(tSug(x)[0]))}</small></span><span style="white-space:nowrap"><b>${fm(x.a)}</b> <button type="button" onclick="openClaim({tx:'${x.id}'})">Claim</button><button class="x" aria-label="Not claimable" title="Not claimable" onclick="tNx('${x.id}')">✕</button></span></div>`;
-return`${y!="2026"?`<div class="al">Limits shown are LHDN's YA 2026 figures. ${+y>2026?"Budget 2027 proposals (e.g. individual relief RM12,000) are not law yet.":"Some YA "+y+" limits were different."} Check hasil.gov.my before filing.</div>`:""}
-<p class="mu" style="margin-top:0">Year of assessment ${y}, filed in ${+y+1}. Change the period to switch year.</p>
-<div class="k hero"><small>Total relief · YA ${y}</small><b>${fm(R.fx+R.cl)}</b><div class="hs">${R.inc?(R.sv>0?"Your claims save about "+fm(R.sv)+" in tax":"Add claims to see how much tax they save"):"Enter your gross income below for a tax estimate"}</div>
-<div class="hm"><div><span>Est. tax</span><b>${R.inc?fm(R.pay):"—"}</b></div><div><span>PCB paid</span><b>${R.pcb!=null?fm(R.pcb):"—"}</b></div><div><span>${bal==null?"Refund / to pay":bal>=0?"Est. refund":"Est. to pay"}</span><b>${bal==null?"—":fm(Math.abs(bal))}</b></div></div></div>
-<div class="dcols"><div>
-<div class="card" style="order:1"><h2>Reliefs claimed <small class="mu">— tap to add a claim</small></h2>${on.length?on.map(row).join(""):`<div class="em2"><b>No claims yet</b><span>Tag expenses as tax reliefs, or add EPF, SOCSO and others below.</span></div>`}
-${R.zk?`<button type="button" class="bq nl" onclick="openClaim({k:'zakat'})"><span>Zakat / fitrah<br><small class="mu">Rebate: cuts tax ringgit for ringgit</small></span><b>${fm(R.zk)}</b></button>`:""}${R.um?`<button type="button" class="bq nl" onclick="openClaim({k:'umrah'})"><span>Umrah / pilgrimage departure levy<br><small class="mu">Rebate: max two trips in a lifetime</small></span><b>${fm(R.um)}</b></button>`:""}
-<div class="dh">Not claimed yet</div>${(()=>{const L=off.map(z=>[z.k0,z.n,"up to "+kfm(z.cap)]).concat(R.zk?[]:[["zakat","Zakat / fitrah","rebate"]],R.um?[]:[["umrah","Umrah departure levy","rebate"]]),V=ON?L:L.slice(0,4);
-return V.map(([k,n,t])=>`<button type="button" class="bq nl" onclick="openClaim({k:'${k}'})"><span>${esc(n)}</span><span class="mu" style="white-space:nowrap">${t} &#8250;</span></button>`).join("")+(L.length>4?`<button type="button" class="more" onclick="TSN=!TSN;render()">${ON?"Show less":"Show all "+L.length}</button>`:"")})()}</div>
-<div class="card" style="order:3"><h2>Your details</h2><div class="f">
-<div><label>Gross income ${y} (RM, EA form)</label><input id="ti" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="${fmtA(incY(y))}" value="${v(T.inc)}"></div>
-<div><label>PCB / MTD deducted (RM)</label><input id="tp" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="0.00" value="${v(T.pcb)}"></div>
-<div><label>Spouse</label><select id="tsp" onchange="tSet()"><option value="0">Has own income (separate)</option><option value="1" ${T.sp==1?"selected":""}>Has no income</option><option value="2" ${T.sp==2?"selected":""}>Joint assessment</option></select></div>
-${T.sp==2?`<div><label>Spouse gross income (RM)</label><input id="tsi" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="0.00" value="${v(T.si)}"></div><div><label>Spouse PCB deducted (RM)</label><input id="tspc" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="0.00" value="${v(T.spc)}"></div>`:""}
-<div><label>You are OKU (disabled)</label><select id="tod" onchange="tSet()"><option value="0">No</option><option value="1" ${T.od?"selected":""}>Yes, registered with JKM</option></select></div>
-${T.sp?`<div><label>Spouse is OKU</label><select id="tsd" onchange="tSet()"><option value="0">No</option><option value="1" ${T.sd?"selected":""}>Yes, registered with JKM</option></select></div>`:""}
-${R.raw.house||T.hb?`<div><label>First-home price</label><select id="thb" onchange="tSet()"><option value="0">Up to RM500,000 (limit RM7,000)</option><option value="1" ${T.hb?"selected":""}>RM500,001–750,000 (limit RM5,000)</option></select></div>`:""}
-${[["tk1","k1","Children under 18 / A-Level"],["tk2","k2","Children 18+ in diploma / degree"],["tk3","k3","Disabled children"],["tk4","k4","Disabled children in diploma / degree"]].map(([i,k,l])=>`<div><label>${l}</label><input id="${i}" type="number" min="0" max="20" inputmode="numeric" value="${+T[k]||0}" onchange="tSet()"></div>`).join("")}</div>
-<p class="mu" style="margin-bottom:0"><small>Automatic reliefs: ${R.fxl.map(f=>f[0]+" "+kfm(f[1])).join(" + ")} = <b>${fm(R.fx)}</b>.${R.J?" Joint assessment adds your spouse's income to yours; your spouse files no separate tax.":""}${R.usedTx&&R.inc?" Income is taken from what you recorded in Poketlah, which may be take-home pay; enter your gross pay for a better estimate.":""}</small></p></div>
-</div><div>
-${sg.length?`<div class="card" style="order:2"><h2>Possibly claimable <small class="mu">— ${sg.length} expense${sg.length>1?"s":""}</small></h2>${(TSA?sg:sg.slice(0,5)).map(srow).join("")}${sg.length>5&&!TSA?`<button type="button" class="more" onclick="TSA=true;render()">Show all ${sg.length}</button>`:""}</div>`:""}
-<div class="card" style="order:4"><h2>Claims &amp; receipts <small class="mu">${R.C.length?"— "+R.C.length+" claim"+(R.C.length>1?"s":"")+(R.nr?", "+R.nr+" without receipt":""):""}</small></h2>${R.C.length?R.C.map(crow).join(""):`<span class="mu">Nothing claimed for ${y} yet.</span>`}
-<div class="sa"><button type="button" class="p" onclick="openClaim({})">Add claim</button><button type="button" onclick="tSum()">Download summary</button></div></div>
-<p class="mu" style="order:5"><small>Estimate for resident individuals using LHDN YA 2026 limits and rates, including the RM400 rebates. LHDN can ask for receipts or e-invoices for 7 years. Not tax advice; check hasil.gov.my before filing.</small></p>
-</div></div>`}
-function tSet(){const y=mo.slice(0,4),T=tY(y),e=i=>$("#"+i),g=i=>e(i)?e(i).value:null,n=i=>{const v=amtV(g(i));return isNaN(v)?null:v},c=i=>Math.max(0,parseInt(g(i))||0);
-T.inc=n("ti");T.pcb=n("tp");T.sp=+g("tsp")||0;T.od=+g("tod")||0;if(e("tsd"))T.sd=+g("tsd");if(e("thb"))T.hb=+g("thb");if(e("tsi")){T.si=n("tsi");T.spc=n("tspc")}
-T.k1=c("tk1");T.k2=c("tk2");T.k3=c("tk3");T.k4=c("tk4");save();render()}
-function tRk(id,tx){if(tx){const x=S.tx.find(z=>z.id==id);if(x)x.rk=!x.rk}else{const m=tY(mo.slice(0,4)).m.find(z=>z.id==id);if(m)m.rk=!m.rk}save();render()}
-function tNx(id){const T=tY(mo.slice(0,4));T.nx.push(id);save();render();toast("Marked as not claimable","Undo",()=>{T.nx=T.nx.filter(z=>z!=id);save();render()})}
-function tDel(id){const T=tY(mo.slice(0,4)),m=T.m.find(z=>z.id==id);if(!m)return;T.m=T.m.filter(z=>z!=m);save();render();toast("Claim deleted","Undo",()=>{T.m.push(m);save();render()})}
-let CX={};
-function tHint(){const k=$("#ck").value,h=$("#chn");if(!h)return;if(!k){h.textContent="";return}const r=trR(k);if(k=="zakat"||k=="umrah"){h.textContent=k=="zakat"?"Zakat is a rebate: it cuts your tax payable by the amount paid.":"Rebate for the departure levy on umrah or other pilgrimage trips, limited to two trips in a lifetime.";return}
-const y=mo.slice(0,4),R=tCalc(y),g=TGR.find(z=>z[0]==r[1]),sub=r[3]<R.cap(r[1]);h.textContent=g[1]+": "+fm(R.grp[r[1]]||0)+" of "+fm(R.cap(r[1]))+" used"+(sub?" · this item is capped at "+fm(r[3])+" within it":"")+"."}
-function openClaim(o){CX=o||{};const y=mo.slice(0,4),T=tY(y),x=CX.tx?S.tx.find(z=>z.id==CX.tx):null,m=CX.id?T.m.find(z=>z.id==CX.id):null,
-sg=x?tSug(x):[],k=CX.k||(x&&(x.tr||sg[0]))||(m&&m.k)||"",op=k0=>TR.map(r=>`<option value="${r[0]}" ${r[0]==k0?"selected":""}>${esc(r[2])}</option>`).join(""),
-sel=`<select id="ck" style="width:100%" onchange="tHint()">${k?"":'<option value="">Choose a relief…</option>'}${sg.length?`<optgroup label="Suggested">${sg.map(s=>`<option value="${s}" ${s==k?"selected":""}>${esc(trName(s))}</option>`).join("")}</optgroup><optgroup label="All reliefs">${op(sg.includes(k)?null:k)}</optgroup>`:op(k)}</select>`,
-rk=`<label class="ck"><input type="checkbox" id="crk" ${(x?x.rk:m&&m.rk)?"checked":""}> Receipt or e-invoice kept</label>`;
-showSheet(`<div class="sh-h"><b>${x?"Claim as tax relief":m?"Edit claim":"New claim"}</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>
-${x?`<div class="r" style="border:0;padding:4px 0 8px"><span>${cic(x.c)} ${esc(lbS(x)||x.c)}<br><small class="mu">${dlab(x.d)}</small></span><b class="out">${fm(x.a)}</b></div>`:`<div class="amt"><span>RM</span><input id="ca" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" value="${m?fmtA(m.a):""}" oninput="amtIn(this)"></div>`}
-<div class="lb">Relief</div>${sel}<p class="mu" id="chn" style="margin:6px 0 0;font-size:13px"></p>
-${x?"":`<div class="f" style="margin-top:12px"><div><label>Date paid</label><input id="cd" type="date" value="${m?m.d:(y==TODAY.slice(0,4)?TODAY:y+"-12-31")}"></div><div><label>Description</label><input id="cn2" maxlength="40" placeholder="e.g. EPF Jan–Dec" value="${esc(m?m.n:"")}"></div></div>`}
-${rk}<p class="pe" id="ce"></p>
-<div class="sf"><button type="button" class="p big" onclick="saveClaim()">${x&&!x.tr||!x&&!m?"Save claim":"Save changes"}</button>${x?(x.tr?`<button type="button" class="dbtn" onclick="tUntag()">Remove</button>`:`<button type="button" class="dbtn" onclick="closeSheet();tNx('${x.id}')">Not claimable</button>`):m?`<button type="button" class="dbtn" onclick="closeSheet();tDel('${m.id}')">Delete</button>`:""}</div>`);tHint()}
-function saveClaim(){const k=$("#ck").value,e=$("#ce"),y=mo.slice(0,4),T=tY(y),rk=$("#crk").checked;if(!k){e.textContent="Choose a relief.";return}
-if(CX.tx){const x=S.tx.find(z=>z.id==CX.tx);if(!x)return;x.tr=k;x.rk=rk}else{const a=amtV($("#ca").value),d=$("#cd").value,n=$("#cn2").value.trim()||trName(k);if(!(a>0)||!d){e.textContent="Enter an amount and a date.";return}
-if(!d.startsWith(y)){e.textContent="The date must be in "+y+".";return}const o={k,a,d,n,rk};if(CX.id)Object.assign(T.m.find(z=>z.id==CX.id),o);else T.m.push({id:uid(),...o})}
-save();closeSheet();render();toast("Claim saved")}
-function tUntag(){const x=S.tx.find(z=>z.id==CX.tx);if(x){delete x.tr;delete x.rk}save();closeSheet();render();toast("Removed from tax reliefs")}
-function tSum(){const y=mo.slice(0,4),T=tY(y),R=tCalc(y),rw=a=>`<tr>${a.map((x,k)=>`<td class="${k?"r":""}">${x}</td>`).join("")}</tr>`,
-fx=R.fxl;
-const h=`<!doctype html><html><head><meta charset="utf-8"><title>Tax relief summary YA ${y}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px;margin:0}h2{font-size:14px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}small{color:#666}@media print{body{margin:0}}</style></head><body>
-<h1>Tax relief summary — YA ${y}</h1><small>Poketlah · generated ${TODAY} · estimate using LHDN YA 2026 limits; check hasil.gov.my before filing</small>
-<h2>Automatic reliefs</h2><table>${fx.map(f=>rw([f[0],fm(f[1])])).join("")}${rw(["<b>Subtotal</b>","<b>"+fm(R.fx)+"</b>"])}</table>
-<h2>Claimed reliefs</h2><table><tr><th>Relief</th><th class="r">Spent</th><th class="r">Limit</th><th class="r">Claim</th></tr>${TGR.filter(g=>R.raw[g[0]]).map(g=>rw([esc(g[1]),fm(R.raw[g[0]]),fm(R.cap(g[0])),"<b>"+fm(R.grp[g[0]])+"</b>"])).join("")||rw(["None","","",""])}${rw(["<b>Subtotal</b>","","","<b>"+fm(R.cl)+"</b>"])}</table>
-<h2>Estimate</h2><table>${rw([R.J?"Combined gross income (joint)":"Gross income",fm(R.inc)])}${rw(["Total relief",fm(R.fx+R.cl)])}${rw(["Chargeable income",fm(R.ch)])}${rw(["Tax after RM400 rebate"+(T.sp?"s":"")+" (if eligible)",fm(tPay(R.ch,T.sp))])}${R.zk?rw(["Zakat / fitrah rebate","−"+fm(R.zk)]):""}${R.um?rw(["Departure levy rebate","−"+fm(R.um)]):""}${rw(["<b>Estimated tax payable</b>","<b>"+fm(R.pay)+"</b>"])}${R.pcb!=null?rw(["PCB / MTD deducted"+(R.J?" (both)":""),fm(R.pcb)])+rw(["<b>"+(R.pcb>=R.pay?"Estimated refund":"Estimated balance to pay")+"</b>","<b>"+fm(Math.abs(R.pcb-R.pay))+"</b>"]):""}</table>
-<h2>Claims and receipts (${R.C.length})</h2><table><tr><th>Date</th><th>Description</th><th>Relief</th><th class="r">Amount</th><th>Receipt</th></tr>${R.C.slice().reverse().map(c=>`<tr><td>${c.d}</td><td>${esc(c.n)}</td><td>${esc(trName(c.k))}</td><td class="r">${fm(c.a)}</td><td>${c.rk?"Kept":"<b>Missing</b>"}</td></tr>`).join("")}</table>
-</body></html>`;dl("poketlah-tax-relief-YA"+y+".html",h);toast("Summary downloaded. Open it and use Print to save as PDF.")}
 function render(){applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perShort();
-$("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["tax","Tax relief"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()">${v}</button>`).join("");
-bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv,tax:taxv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
+$("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIc[k]}</svg>${v}</button>`).join("");
+bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
 runSched();render();if(lkGet())lkShow("unlock");
 if(/[?&]add=/.test(location.search)){F.t=/add=i/.test(location.search)?"i":"e";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(openTx,350)}
 (async()=>{try{const db=await claude.use("db"),u=await claude.use("user"),id=u&&await u.id();if(!db||!id)return;
@@ -739,23 +638,4 @@ var r=await(await gf('https://www.googleapis.com/upload/drive/v3/files?uploadTyp
 gs(ge+' · synced '+new Date().toLocaleTimeString())}catch(e){if(gtok)gs('Sync failed. Will retry on the next change.')}}
 if(localStorage.getItem('gon')){gs('Google sync paused. Your next tap reconnects it.');document.addEventListener('click',function(){if(!gtok&&gInit())gcl.requestAccessToken({prompt:''})},{once:true})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </script></body></html>
