@@ -116,6 +116,9 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 #app[data-tab=acc] .hero{background:linear-gradient(135deg,#0e5f78,#0f8aa8)}
 #app[data-tab=goals] .hero{background:linear-gradient(135deg,#b93a0b,#d9530f)}
 #app[data-tab=year] .hero{background:linear-gradient(135deg,#334155,#52627a)}
+@media(max-width:700px){.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.top .brand{min-width:0;gap:10px}.top .brand>div{min-width:0}.top .brand h1{font-size:18px}.top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.top .tl{display:flex!important;flex-wrap:nowrap!important;gap:6px}.top .tgl{width:36px;height:36px}.top .pk button{padding:9px 7px}.top .pk .pl{min-width:0;padding:9px 2px;font-size:13.5px;max-width:132px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:379px){.brand small{display:none}}
 #lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center}
 .lkb{display:flex;flex-direction:column;align-items:center;gap:10px;width:280px;text-align:center}.lkb b{font-size:16px}
 .lkd{display:flex;gap:14px;margin:6px 0}.lkd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac)}.lkd i.on{background:var(--ac)}
@@ -419,6 +422,7 @@ function PL(){return RG?S.tx.filter(x=>inR(x,RG.f,RG.t)):mt(mo)}
 function PLprev(){if(!RG)return mt(shift(mo,-1));const n=nDays(),f=addDays(RG.f,-n),t=addDays(RG.f,-1);return S.tx.filter(x=>inR(x,f,t))}
 function bdS(){const b=BD();if(!RG)return b;const f=nDays()/30.4375,o={};for(const k in b)o[k]=Math.round((+b[k]||0)*f*100)/100;return o}
 function perLabel(){if(!RG)return MN3[+mo.slice(5)-1]+' '+mo.slice(0,4);const a=RG.f,b=RG.t,f=x=>(+x.slice(8))+' '+MN3[+x.slice(5,7)-1];return a.slice(0,4)==b.slice(0,4)?f(a)+' – '+f(b)+' '+b.slice(0,4):f(a)+' '+a.slice(0,4)+' – '+f(b)+' '+b.slice(0,4)}
+function perShort(){if(!RG)return MN3[+mo.slice(5)-1]+" "+mo.slice(0,4);const a=RG.f,b=RG.t,f=x=>(+x.slice(8))+" "+MN3[+x.slice(5,7)-1],yy=x=>x.slice(0,4)==TODAY.slice(0,4)?"":" "+x.slice(2,4);return f(a)+yy(a)+"–"+f(b)+yy(b)}
 function setRange(f,t){if(f>t){const x=f;f=t;t=x}
 if(f.slice(0,7)==t.slice(0,7)&&f.slice(8)=='01'&&+t.slice(8)==lastDay(+t.slice(0,4),+t.slice(5,7))){RG=null}else RG={f,t};mo=t.slice(0,7);render()}
 function pickM(m){RG=null;mo=m;closeP();render()}
@@ -568,7 +572,7 @@ function lbAdd(){const i=$("#lbn"),v=i.value.trim().replace(/\s+/g," ").slice(0,
 S.lb=S.lb||[];if(!S.lb.includes(f))S.lb.push(f);if(!LS.includes(f))LS=[...LS,f];save();lbRe();const n=$("#lbn");if(n)n.focus()}
 function delLabel(l){const n=S.tx.filter(x=>(x.l||[]).includes(l)).length;if(!confirm('Remove the label "'+l+'"'+(n?" from "+n+" transaction"+(n>1?"s":""):"")+"?"))return;
 S.lb=(S.lb||[]).filter(z=>z!=l);S.tx.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});LS=LS.filter(z=>z!=l);save();lbRe();render()}
-function render(){applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perLabel();
+function render(){applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perShort();
 $("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()">${v}</button>`).join("");
 bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
 runSched();render();if(lkGet())lkShow("unlock");
@@ -630,6 +634,8 @@ var r=await(await gf('https://www.googleapis.com/upload/drive/v3/files?uploadTyp
 gs(ge+' · synced '+new Date().toLocaleTimeString())}catch(e){if(gtok)gs('Sync failed. Will retry on the next change.')}}
 if(localStorage.getItem('gon')){gs('Google sync paused. Your next tap reconnects it.');document.addEventListener('click',function(){if(!gtok&&gInit())gcl.requestAccessToken({prompt:''})},{once:true})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
 
 
 
