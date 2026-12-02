@@ -61,6 +61,7 @@ button{font-weight:500}
 button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;font-weight:600;padding:9px 18px}
 .bar{height:8px;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
 .bar i.w{background:var(--wn)}.bar i.o{background:var(--out)}
+.bar i.w{padding:0;max-width:none;margin:0}
 .r{padding:11px 0}.al{border-radius:14px}
 .sc svg{max-width:680px;margin:0 auto}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;font-size:28px;line-height:1;padding:0;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5}
@@ -115,6 +116,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 #app[data-tab=sch] .hero{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
 #app[data-tab=acc] .hero{background:linear-gradient(135deg,#0e5f78,#0f8aa8)}
 #app[data-tab=goals] .hero{background:linear-gradient(135deg,#b93a0b,#d9530f)}
+#app[data-tab=tax] .hero{background:linear-gradient(135deg,#9d174d,#c0267a)}
 #app[data-tab=year] .hero{background:linear-gradient(135deg,#334155,#52627a)}
 @media(max-width:700px){.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.top .brand{min-width:0;gap:10px}.top .brand>div{min-width:0}.top .brand h1{font-size:18px}.top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .top .tl{display:flex!important;flex-wrap:nowrap!important;gap:6px}.top .tgl{width:36px;height:36px}.top .pk button{padding:9px 7px}.top .pk .pl{min-width:0;padding:9px 2px;font-size:13.5px;max-width:132px;overflow:hidden;text-overflow:ellipsis}}
@@ -182,6 +184,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fn{font-size:12px;color:var(--mu);margin:14px 0 0;line-height:1.5}.fn:empty{display:none}
 .ci svg{min-width:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tg .ci,.al .ci{width:18px;height:18px;border-radius:6px;margin-right:4px}.tg .ci svg,.al .ci svg{width:11px;height:11px}
+.ck{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;cursor:pointer}.ck input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--ac)}
+.rkb{border:1px solid var(--bd)}.rkb.on{color:var(--in);border-color:var(--in)}
 .sa{display:flex;gap:8px;margin-top:10px}.sa button{padding:6px 12px;font-size:13px}.sa .x{margin-left:auto;border:1px solid var(--bd);color:var(--out)}
 </style></head><body><div class="w">
 <div class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 40" width="40" height="40" aria-label="Poketlah"><g transform="scale(.41667)"><rect width="96" height="96" rx="24" fill="#202FA5"/><path d="M20 26H76V56C76 71 64 82 48 82C32 82 20 71 20 56Z" fill="#ffffff"/><line x1="28" y1="33" x2="68" y2="33" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M37 71V43H49A9 9 0 0 1 49 61H37" fill="none" stroke="#202FA5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="71" r="4" fill="#fbbf24"/></g></svg><div><h1>Poketlah</h1><small>Every ringgit counts</small></div></div><span class="tl"><button type="button" class="tgl" id="thb" aria-label="Change theme" onclick="cycTheme()"></button><div class="pk"><button type="button" aria-label="Previous period" onclick="pmove(-1)">&#8249;</button><button type="button" class="pl" id="plab" onclick="ptoggle()"></button><button type="button" aria-label="Next period" onclick="pmove(1)">&#8250;</button></div><button type="button" class="rb" onclick="rep()">Report</button></span></div><div class="pop" id="pop"></div>
@@ -194,7 +198,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </div>
-<p class="ver">Version 3 (Build 021226)</p>
+<p class="ver">Version 3.1 (Build 021226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -373,10 +377,10 @@ function contrib(id){const v=amtV($("#c_"+id).value);if(isNaN(v))return;const g=
 function delGoal(id){if(confirm("Delete this goal?")){S.goals=S.goals.filter(x=>x.id!=id);save();render()}}
 function fcat(){$("#fc").innerHTML=opts(F.t)}
 function saveTx(){const a=amtV($("#fa").value),d=$("#fd").value;if(!(a>0)||!d){const e=$("#fe");if(e)e.textContent="Enter an amount and a date.";return}
-const o={t:F.t,a,c:$("#fc").value,d,n:$("#fn")?$("#fn").value.trim():"",l:[...LS],ac:$("#fk")?$("#fk").value:""};
+const o={t:F.t,a,c:$("#fc").value,d,n:$("#fn")?$("#fn").value.trim():"",l:[...LS],ac:$("#fk")?$("#fk").value:""};if(F.t=="e"&&$("#fr")){o.tr=$("#fr").value;o.rk=$("#frk").checked}else{o.tr="";o.rk=false}if(!o.tr){delete o.tr;delete o.rk}
 if(!ed&&S.tx.some(z=>z.d==o.d&&z.a==o.a&&z.c==o.c&&z.t==o.t)&&!confirm("A transaction with the same date, amount and category already exists. Add anyway?"))return;
 if(ed)Object.assign(S.tx.find(z=>z.id==ed),o);else S.tx.push({id:uid(),...o});
-ed=null;S.la=o.ac;F={t:o.t,d,k:o.ac};save();if(RG?(d<RG.f||d>RG.t):d.slice(0,7)!=mo){RG=null;mo=d.slice(0,7)}closeSheet();render();toast(o.t=="i"?"Income added":"Expense added")}
+if(ed&&!o.tr){const z=S.tx.find(q=>q.id==ed);if(z){delete z.tr;delete z.rk}}ed=null;S.la=o.ac;F={t:o.t,d,k:o.ac};save();if(RG?(d<RG.f||d>RG.t):d.slice(0,7)!=mo){RG=null;mo=d.slice(0,7)}closeSheet();render();toast(o.t=="i"?"Income added":"Expense added")}
 function sheetDel(){const id=ed;closeSheet();delTx(id)}
 function delTx(id){const x=S.tx.find(z=>z.id==id);S.tx=S.tx.filter(z=>z.id!=id);save();render();toast('Transaction deleted','Undo',()=>{S.tx.push(x);save();render()})}
 function addSch(){const a=amtV($("#sa").value),n=$("#sn").value.trim(),s=$("#ss").value;if(!(a>0)||!n||!s)return alert("Enter a name, amount and first date.");if(SF.t=="t"&&(!$("#sfa").value||$("#sfa").value==$("#sfb").value))return alert("Choose two different accounts.");
@@ -387,7 +391,7 @@ async function dl(name,data){try{const d=await claude.use("downloads");if(!d)thr
 const expJ=()=>{try{localStorage.setItem("lastBk",Date.now())}catch(e){}dl("budget-backup.json",JSON.stringify(S,null,1));setTimeout(render,400)};
 const expC=()=>dl("transactions.csv",["Date,Type,Category,Amount,Labels",...S.tx.filter(x=>x.t!="t").sort((a,b)=>a.d<b.d?-1:1).map(x=>[x.d,x.t=="i"?"Income":"Expense",'"'+x.c.replace(/"/g,'""')+'"',x.a,'"'+lbS(x).replace(/"/g,'""')+'"'].join(","))].join("\n"));
 function impJ(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.tx))throw 0;
-if(confirm("Replace current data with this backup?")){S={tx:o.tx,bud:o.bud||{},sch:o.sch||[],cats:o.cats,goals:o.goals,byr:o.byr,acc:o.acc,lb:o.lb};applyCats();save();render()}}catch(e){alert("Not a valid backup file.")}};r.readAsText(f)}
+if(confirm("Replace current data with this backup?")){S={tx:o.tx,bud:o.bud||{},sch:o.sch||[],cats:o.cats,goals:o.goals,byr:o.byr,acc:o.acc,lb:o.lb,tax:o.tax};applyCats();save();render()}}catch(e){alert("Not a valid backup file.")}};r.readAsText(f)}
 const TP={'Left to spend':'Your total budget limits, minus everything spent so far, minus scheduled bills still due this month. The bar shows how much of the budget is already spent or committed.','Income':'Total income recorded in the selected month, including scheduled income that has already posted.',
 'Expenses':'Total spending recorded in the selected month. Transfers between accounts are not counted.',
 'Net savings':'Income minus expenses. Positive means you saved money; negative means you spent more than you earned.',
@@ -443,7 +447,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});window.add
 
 /* sheet + bottom bar */
 const NIc={dash:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',tx:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',bud:'<path d="M21 12A9 9 0 1 1 12 3"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>',more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'};
-const MORE=[['sch','Scheduled','Bills, loans and salary that post automatically'],['acc','Accounts','Cash, bank, cards and net worth'],['goals','Goals','Savings targets'],['lbl','Labels','Rename, delete and see totals per label'],['year','Year','Full-year overview']];
+const MORE=[['sch','Scheduled','Bills, loans and salary that post automatically'],['acc','Accounts','Cash, bank, cards and net worth'],['goals','Goals','Savings targets'],['lbl','Labels','Rename, delete and see totals per label'],['tax','Tax relief','LHDN reliefs, receipts and tax estimate'],['year','Year','Full-year overview']];
 function go(k){tab=k;ed=null;es=null;closeSheet();render();scrollTo(0,0)}
 function bnav(){const b=(k,l)=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc[k]}</svg><span>${l}</span></button>`;
 $('#bnav').innerHTML=b('dash','Home')+b('tx','Activity')+'<button class="add" aria-label="Add transaction" onclick="openTx()">+</button>'+b('bud','Budget')+`<button class="${MORE.some(m=>m[0]==tab)?'on':''}" onclick="openMore()">${upcoming().some(u=>u.d<=addDays(TODAY,3))?'<i class="bdg"></i>':''}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc.more}</svg><span>More</span></button>`}
@@ -453,11 +457,11 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
 function openMore(){showSheet(`<div class="sh-h"><b>More</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>${MORE.map(m=>`<button type="button" class="mrow ${tab==m[0]?'on':''}" onclick="go('${m[0]}')"><span><b>${m[1]}</b><small>${m[2]}</small></span><i>&#8250;</i></button>`).join('')}<button type="button" class="mrow" onclick="lkMenu()"><span><b>App lock</b><small>${lkGet()?"On · change or turn off":"Off · protect with a PIN"}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="openReview(mo)"><span><b>Month in review</b><small>Summary of ${mfull(mo)}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();rep()"><span><b>Report</b><small>Download a printable report for this period</small></span><i>&#8250;</i></button>`)}
 function catsFor(t){const L=t=='i'?CI:CE,rec=[];for(let i=S.tx.length-1;i>=0&&rec.length<L.length&&i>S.tx.length-250;i--){const c=S.tx[i].c;if(S.tx[i].t==t&&L.includes(c)&&!rec.includes(c))rec.push(c)}return[...rec,...L.filter(c=>!rec.includes(c))]}
 function openTx(id){ed=id||null;LM=false;const x=ed?S.tx.find(z=>z.id==ed):null;LS=x?[...(x.l||[])]:[];
-if(x)F={t:x.t,d:x.d,c:x.c,a:x.a,n:x.n,w:x.w,k:x.ac};else F={t:F.t=='i'?'i':'e',d:TODAY,k:F.k||S.la};
+if(x)F={t:x.t,d:x.d,c:x.c,a:x.a,n:x.n,w:x.w,k:x.ac,tr:x.tr||'',rk:!!x.rk};else F={t:F.t=='i'?'i':'e',d:TODAY,k:F.k||S.la};
 txSheet();setTimeout(()=>{const a=$('#fa');if(a&&!ed)a.focus()},280)}
 const amtV=v=>parseFloat(String(v).replace(/,/g,"")),fmtA=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function amtIn(el){const ng=el.dataset.neg&&/^\s*-/.test(el.value),d=el.value.replace(/\D/g,"").slice(0,9).replace(/^0+/,"");el.value=d?(ng?"-":"")+fmtA(parseInt(d,10)/100):(ng?"-":"")}
-function snap(){const g=i=>{const e=$('#'+i);return e?e.value:undefined};const a=g('fa');F.a=a===''?undefined:a;F.d=g('fd')||F.d;if(g('fn')!==undefined)F.n=g('fn');if(g('fw')!==undefined)F.w=g('fw');if(g('fk')!==undefined)F.k=g('fk')}
+function snap(){const g=i=>{const e=$('#'+i);return e?e.value:undefined};const a=g('fa');F.a=a===''?undefined:a;F.d=g('fd')||F.d;if(g('fn')!==undefined)F.n=g('fn');if(g('fw')!==undefined)F.w=g('fw');if(g('fk')!==undefined)F.k=g('fk');if(g('fr')!==undefined)F.tr=g('fr');const rk=$('#frk');if(rk)F.rk=rk.checked}
 function stype2(t){snap();if(F.t!=t){F.t=t;F.c=undefined}txSheet()}
 function pickCv(c){F.c=c;$('#fc').value=c;document.querySelectorAll('.chip[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c==c))}
 function pickC(b){pickCv(b.dataset.c)}
@@ -475,7 +479,7 @@ ${!x&&RC.length?`<div class="lb" style="margin-top:12px">Recent</div><div class=
 <div class="lb">Category</div><div class="chips">${L.map(c=>`<button type="button" class="chip ${c==F.c?'on':''}" data-c="${esc(c)}" onclick="pickC(this)">${cic(c)}<span>${esc(c)}</span></button>`).join('')}</div><input type="hidden" id="fc" value="${esc(F.c)}">
 <div class="lb">Date</div><div class="chips"><button type="button" class="chip" data-d="${TODAY}" onclick="setD('${TODAY}')">Today</button><button type="button" class="chip" data-d="${yd}" onclick="setD('${yd}')">Yesterday</button><input id="fd" type="date" class="dp" value="${F.d}" onchange="dsync()"></div>
 <div id="lbx">${lbHtml()}</div>
-${(x&&x.n)||S.acc.length?`<details class="md" ${x?'open':''}><summary>More details</summary><div class="f" style="margin-top:10px">${x&&x.n?`<div><label>Note (old)</label><input id="fn" value="${esc(F.n||x.n)}"></div>`:''}${S.acc.length?`<div><label>Account</label><select id="fk">${accOpts(F.k,1)}</select></div>`:''}</div></details>`:''}
+${(x&&x.n)||S.acc.length||t=='e'?`<details class="md" ${x||F.tr?'open':''}><summary>More details</summary><div class="f" style="margin-top:10px">${x&&x.n?`<div><label>Note (old)</label><input id="fn" value="${esc(F.n||x.n)}"></div>`:''}${S.acc.length?`<div><label>Account</label><select id="fk">${accOpts(F.k,1)}</select></div>`:''}${t=='e'?`<div><label>Tax relief</label><select id="fr"><option value="">Not a tax relief</option>${TR.map(r=>`<option value="${r[0]}" ${F.tr==r[0]?'selected':''}>${esc(r[2])}</option>`).join('')}</select></div>`:''}</div>${t=='e'?`<label class="ck"><input type="checkbox" id="frk" ${F.rk?'checked':''}> Receipt or e-invoice kept</label>`:''}</details>`:''}
 <p class="pe" id="fe"></p>
 <div class="sf"><button type="button" class="p big" onclick="saveTx()">${x?'Save changes':t=='i'?'Add income':'Add expense'}</button>${x?'<button type="button" class="dbtn" onclick="sheetDel()">Delete</button>':''}</div>`);dsync()}
 
@@ -572,9 +576,91 @@ function lbAdd(){const i=$("#lbn"),v=i.value.trim().replace(/\s+/g," ").slice(0,
 S.lb=S.lb||[];if(!S.lb.includes(f))S.lb.push(f);if(!LS.includes(f))LS=[...LS,f];save();lbRe();const n=$("#lbn");if(n)n.focus()}
 function delLabel(l){const n=S.tx.filter(x=>(x.l||[]).includes(l)).length;if(!confirm('Remove the label "'+l+'"'+(n?" from "+n+" transaction"+(n>1?"s":""):"")+"?"))return;
 S.lb=(S.lb||[]).filter(z=>z!=l);S.tx.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});LS=LS.filter(z=>z!=l);save();lbRe();render()}
+/* tax relief organizer — LHDN resident individual, YA 2026 limits */
+const TGR=[['epf','EPF (KWSP)',4000],['life','Life insurance & takaful',3000],['edmi','Education & medical insurance',4000],['prs','PRS & deferred annuity',3000],['socso','SOCSO (PERKESO)',350],['med','Medical: self, spouse, child',10000],['par','Medical & care: parents',8000],['lst','Lifestyle',2500],['spt','Sports',1000],['edu','Education fees (self)',7000],['cc','Childcare & kindergarten',3000],['sspn','SSPN',8000],['bf','Breastfeeding equipment',1000],['ev','EV charger, composter, CCTV',2500],['tour','Tourist & arts entry',1000],['house','First-home loan interest',7000],['oku','Disability equipment',6000]];
+const TR=[['epf','epf','EPF contributions',4000],['life','life','Life insurance / takaful premiums',3000],['edmi','edmi','Education or medical insurance premiums',4000],['prs','prs','PRS / deferred annuity',3000],['socso','socso','SOCSO employee contribution',350],
+['med','med','Medical treatment, serious illness, fertility',10000],['med_vac','med','Vaccination',1000],['med_den','med','Dental treatment',1000],['med_chk','med','Check-up, screening, mental health, self-test kit',1000],['med_ld','med','Child learning disability support',10000],
+['par','par','Parents: treatment, dental, special needs, carer',8000],['par_chk','par','Parents: check-up & vaccination',1000],['lst','lst','Books, phone, computer, tablet, internet',2500],['spt','spt','Sports equipment, gym, facility fees',1000],
+['edu','edu','Tertiary, Masters or PhD fees',7000],['edu_up','edu','Upskilling / self-improvement course',2000],['cc','cc','Childcare or kindergarten fees',3000],['sspn','sspn','SSPN net deposit',8000],['bf','bf','Breastfeeding equipment',1000],
+['ev','ev','EV charger, composter, food waste grinder, CCTV',2500],['tour','tour','Tourist attraction / arts entry fees',1000],['house','house','First-home loan interest',7000],['oku','oku','Supporting equipment (disabled)',6000],['zakat','zakat','Zakat / fitrah (rebate)',1e12]];
+const TB=[[5000,0],[20000,.01],[35000,.03],[50000,.06],[70000,.11],[100000,.19],[400000,.25],[600000,.26],[2000000,.28],[Infinity,.3]];
+const CTR={'Insurance':['life','edmi'],'Health':['med','med_chk','med_den','med_vac','par'],'Education':['edu','edu_up','lst','cc'],'Family & Kids':['cc','sspn','bf'],'Savings & Investment':['prs','sspn']},
+RXT=[[/zakat|fitrah/,'zakat'],[/gym|badminton|futsal|decathlon|sport|swim|marathon|run /,'spt'],[/\bprs\b/,'prs'],[/sspn/,'sspn'],[/takaful|prudential|aia|great eastern|allianz|etiqa|zurich|insuran/,'life'],[/tadika|taska|nursery|kindergarten|daycare|childcare|transit|after.?school/,'cc'],[/unifi|maxis|celcom|digi|time fibre|internet|fibre|laptop|phone|tablet|ipad|book|kinokuniya|popular|mph/,'lst'],[/dental|dentist|klinik pergigian/,'med_den'],[/vaksin|vaccin/,'med_vac'],[/check.?up|screening|medical exam|pemeriksaan/,'med_chk'],[/socso|perkeso/,'socso'],[/\bepf\b|kwsp/,'epf'],[/cctv|composter|ev charg/,'ev'],[/zoo|aquaria|museum|theme park|muzium/,'tour']];
+const trR=k=>TR.find(r=>r[0]==k),trName=k=>{const r=trR(k);return r?r[2]:k},tgName=g=>{const r=TGR.find(z=>z[0]==g);return r?r[1]:g};
+function tY(y){S.tax=S.tax||{};return S.tax[y]=S.tax[y]||{inc:null,pcb:null,sp:0,k1:0,k2:0,m:[],nx:[]}}
+function ttx(c){let t=0,lo=0;for(const[hi,r]of TB){if(c<=lo)break;t+=(Math.min(c,hi)-lo)*r;lo=hi}return Math.round(t*100)/100}
+const tPay=c=>c<=35000?Math.max(ttx(c)-400,0):ttx(c),incY=y=>sum(S.tx.filter(x=>x.t=="i"&&x.d.startsWith(y)));
+function tClaims(y){const o=[];S.tx.forEach(x=>{if(x.t=="e"&&x.tr&&x.d.startsWith(y))o.push({id:x.id,k:x.tr,a:x.a,d:x.d,n:lbS(x)||x.c,rk:!!x.rk,tx:1})});tY(y).m.forEach(m=>o.push(m));return o.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
+function tCalc(y){const T=tY(y),C=tClaims(y),by={},raw={},grp={};C.forEach(c=>by[c.k]=(by[c.k]||0)+c.a);
+TR.forEach(([k,g,,cap])=>{if(!by[k])return;raw[g]=(raw[g]||0)+by[k];grp[g]=(grp[g]||0)+Math.min(by[k],cap)});
+TGR.forEach(([g,,cap])=>{if(grp[g]>cap)grp[g]=cap});const zak=by.zakat||0;delete grp.zakat;delete raw.zakat;
+const fx=9000+(T.sp?4000:0)+2000*(+T.k1||0)+8000*(+T.k2||0),cl=Object.values(grp).reduce((a,b)=>a+b,0),inc=T.inc!=null?T.inc:incY(y),
+c0=Math.max(inc-fx,0),ch=Math.max(inc-fx-cl,0),sv=tPay(c0)-tPay(ch),pay=Math.max(tPay(ch)-zak,0);
+return{C,by,raw,grp,zak,fx,cl,inc,ch,sv,pay,usedTx:T.inc==null,nr:C.filter(c=>!c.rk).length}}
+function tSug(x){const t=(lbS(x)+" "+x.c).toLowerCase(),r=[];RXT.forEach(([re,k])=>{if(re.test(t)&&!r.includes(k))r.push(k)});(CTR[x.c]||[]).forEach(k=>{if(!r.includes(k))r.push(k)});return r}
+let TSA=false;
+function taxv(){const y=mo.slice(0,4),T=tY(y),R=tCalc(y),sg=S.tx.filter(x=>x.t=="e"&&!x.tr&&x.d.startsWith(y)&&!T.nx.includes(x.id)&&tSug(x).length).sort((a,b)=>a.d<b.d?1:-1),
+bal=T.pcb!=null&&R.inc?T.pcb-R.pay:null,v=n=>n!=null?fmtA(n):"";
+const gr=TGR.map(([g,n,cap])=>{const a=R.grp[g]||0,rw=R.raw[g]||0,k0=TR.find(r=>r[1]==g)[0];return{g,n,cap,a,rw,k0}}),on=gr.filter(z=>z.rw>0),off=gr.filter(z=>!z.rw);
+const row=z=>{const p=z.a/z.cap*100,ov=z.rw-z.a;return`<button type="button" class="bq" onclick="openClaim({k:'${z.k0}'})"><div class="bqh"><span>${esc(z.n)}</span><span><b>${fm(z.a)}</b> <small>/ ${fm(z.cap)}</small></span></div><div class="bar"><i class="${p>=100?"w":""}" style="width:${Math.min(p,100)}%"></i></div><small class="${ov>0?"out":"mu"}">${p>=100?"Maxed":fm(z.cap-z.a)+" left"}${ov>0.005?" · "+fm(ov)+" above the limit won't count":""}</small></button>`};
+const crow=c=>`<div class="r"><span>${esc(c.n)}<br><small>${dlab(c.d)} · ${esc(trName(c.k))}</small><br><button type="button" class="lt rkb ${c.rk?"on":""}" onclick="tRk('${c.id}',${c.tx?1:0})">${c.rk?"Receipt kept ✓":"No receipt yet"}</button></span><span><b>${fm(c.a)}</b> <button class="x e" aria-label="Edit" onclick="openClaim({${c.tx?"tx":"id"}:'${c.id}'})">✎</button>${c.tx?"":`<button class="x" aria-label="Delete" onclick="tDel('${c.id}')">✕</button>`}</span></div>`;
+const srow=x=>`<div class="r"><span>${cic(x.c)} ${esc(lbS(x)||x.c)}<br><small>${dlab(x.d)} · maybe ${esc(trName(tSug(x)[0]))}</small></span><span style="white-space:nowrap"><b>${fm(x.a)}</b> <button type="button" onclick="openClaim({tx:'${x.id}'})">Claim</button><button class="x" aria-label="Not claimable" title="Not claimable" onclick="tNx('${x.id}')">✕</button></span></div>`;
+return`${y!="2026"?`<div class="al">Limits shown are LHDN's YA 2026 figures. ${+y>2026?"Budget 2027 proposals (e.g. individual relief RM12,000) are not law yet.":"Some YA "+y+" limits were different."} Check hasil.gov.my before filing.</div>`:""}
+<p class="mu" style="margin-top:0">Year of assessment ${y}, filed in ${+y+1}. Change the period to switch year.</p>
+<div class="k hero"><small>Total relief · YA ${y}</small><b>${fm(R.fx+R.cl)}</b><div class="hs">${R.inc?(R.sv>0?"Your claims save about "+fm(R.sv)+" in tax":"Add claims to see how much tax they save"):"Enter your gross income below for a tax estimate"}</div>
+<div class="hm"><div><span>Est. tax</span><b>${R.inc?fm(R.pay):"—"}</b></div><div><span>PCB paid</span><b>${T.pcb!=null?fm(T.pcb):"—"}</b></div><div><span>${bal==null?"Refund / to pay":bal>=0?"Est. refund":"Est. to pay"}</span><b>${bal==null?"—":fm(Math.abs(bal))}</b></div></div></div>
+<div class="dcols"><div>
+<div class="card" style="order:1"><h2>Reliefs claimed <small class="mu">— tap to add a claim</small></h2>${on.length?on.map(row).join(""):`<div class="em2"><b>No claims yet</b><span>Tag expenses as tax reliefs, or add EPF, SOCSO and others below.</span></div>`}
+${R.zak?`<div class="bq nl"><span>Zakat / fitrah <small class="mu">(rebate, cuts tax ringgit for ringgit)</small></span><b>${fm(R.zak)}</b></div>`:""}
+<div class="dh">Not claimed yet</div>${off.map(z=>`<button type="button" class="bq nl" onclick="openClaim({k:'${z.k0}'})"><span>${esc(z.n)}</span><span class="mu">up to ${fm(z.cap)} &#8250;</span></button>`).join("")}
+${R.zak?"":`<button type="button" class="bq nl" onclick="openClaim({k:'zakat'})"><span>Zakat / fitrah</span><span class="mu">rebate &#8250;</span></button>`}</div>
+<div class="card" style="order:3"><h2>Your details</h2><div class="f">
+<div><label>Gross income ${y} (RM, EA form)</label><input id="ti" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="${fmtA(incY(y))}" value="${v(T.inc)}"></div>
+<div><label>PCB / MTD deducted (RM)</label><input id="tp" type="text" inputmode="numeric" autocomplete="off" oninput="amtIn(this)" onchange="tSet()" placeholder="0.00" value="${v(T.pcb)}"></div>
+<div><label>Spouse relief (RM4,000)</label><select id="tsp" onchange="tSet()"><option value="0">No</option><option value="1" ${T.sp?"selected":""}>Yes: no income or joint assessment</option></select></div>
+<div><label>Children under 18 / A-Level</label><input id="tk1" type="number" min="0" max="20" inputmode="numeric" value="${+T.k1||0}" onchange="tSet()"></div>
+<div><label>Children 18+ in diploma / degree</label><input id="tk2" type="number" min="0" max="20" inputmode="numeric" value="${+T.k2||0}" onchange="tSet()"></div></div>
+<p class="mu" style="margin-bottom:0"><small>Automatic reliefs: individual RM9,000${T.sp?" + spouse RM4,000":""}${+T.k1?" + "+T.k1+" × RM2,000":""}${+T.k2?" + "+T.k2+" × RM8,000":""} = <b>${fm(R.fx)}</b>.${R.usedTx&&R.inc?" Income is taken from what you recorded in Poketlah, which may be take-home pay; enter your gross pay for a better estimate.":""}</small></p></div>
+</div><div>
+${sg.length?`<div class="card" style="order:2"><h2>Possibly claimable <small class="mu">— ${sg.length} expense${sg.length>1?"s":""}</small></h2>${(TSA?sg:sg.slice(0,5)).map(srow).join("")}${sg.length>5&&!TSA?`<button type="button" class="more" onclick="TSA=true;render()">Show all ${sg.length}</button>`:""}</div>`:""}
+<div class="card" style="order:4"><h2>Claims &amp; receipts <small class="mu">${R.C.length?"— "+R.C.length+" claim"+(R.C.length>1?"s":"")+(R.nr?", "+R.nr+" without receipt":""):""}</small></h2>${R.C.length?R.C.map(crow).join(""):`<span class="mu">Nothing claimed for ${y} yet.</span>`}
+<div class="sa"><button type="button" class="p" onclick="openClaim({})">Add claim</button><button type="button" onclick="tSum()">Download summary</button></div></div>
+<p class="mu" style="order:5"><small>Estimate for resident individuals using LHDN YA 2026 limits and rates, including the RM400 rebate. LHDN can ask for receipts or e-invoices for 7 years. Not tax advice; check hasil.gov.my before filing.</small></p>
+</div></div>`}
+function tSet(){const y=mo.slice(0,4),T=tY(y),g=i=>$("#"+i).value,n=i=>{const v=amtV(g(i));return isNaN(v)?null:v};T.inc=n("ti");T.pcb=n("tp");T.sp=+g("tsp");T.k1=Math.max(0,parseInt(g("tk1"))||0);T.k2=Math.max(0,parseInt(g("tk2"))||0);save();render()}
+function tRk(id,tx){if(tx){const x=S.tx.find(z=>z.id==id);if(x)x.rk=!x.rk}else{const m=tY(mo.slice(0,4)).m.find(z=>z.id==id);if(m)m.rk=!m.rk}save();render()}
+function tNx(id){const T=tY(mo.slice(0,4));T.nx.push(id);save();render();toast("Marked as not claimable","Undo",()=>{T.nx=T.nx.filter(z=>z!=id);save();render()})}
+function tDel(id){const T=tY(mo.slice(0,4)),m=T.m.find(z=>z.id==id);if(!m)return;T.m=T.m.filter(z=>z!=m);save();render();toast("Claim deleted","Undo",()=>{T.m.push(m);save();render()})}
+let CX={};
+function tHint(){const k=$("#ck").value,h=$("#chn");if(!h)return;if(!k){h.textContent="";return}const r=trR(k);if(k=="zakat"){h.textContent="Zakat is a rebate: it cuts your tax payable by the amount paid.";return}
+const y=mo.slice(0,4),R=tCalc(y),g=TGR.find(z=>z[0]==r[1]),sub=r[3]<g[2];h.textContent=g[1]+": "+fm(R.grp[r[1]]||0)+" of "+fm(g[2])+" used"+(sub?" · this item is capped at "+fm(r[3])+" within it":"")+"."}
+function openClaim(o){CX=o||{};const y=mo.slice(0,4),T=tY(y),x=CX.tx?S.tx.find(z=>z.id==CX.tx):null,m=CX.id?T.m.find(z=>z.id==CX.id):null,
+sg=x?tSug(x):[],k=CX.k||(x&&(x.tr||sg[0]))||(m&&m.k)||"",op=k0=>TR.map(r=>`<option value="${r[0]}" ${r[0]==k0?"selected":""}>${esc(r[2])}</option>`).join(""),
+sel=`<select id="ck" style="width:100%" onchange="tHint()">${k?"":'<option value="">Choose a relief…</option>'}${sg.length?`<optgroup label="Suggested">${sg.map(s=>`<option value="${s}" ${s==k?"selected":""}>${esc(trName(s))}</option>`).join("")}</optgroup><optgroup label="All reliefs">${op(sg.includes(k)?null:k)}</optgroup>`:op(k)}</select>`,
+rk=`<label class="ck"><input type="checkbox" id="crk" ${(x?x.rk:m&&m.rk)?"checked":""}> Receipt or e-invoice kept</label>`;
+showSheet(`<div class="sh-h"><b>${x?"Claim as tax relief":m?"Edit claim":"New claim"}</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>
+${x?`<div class="r" style="border:0;padding:4px 0 8px"><span>${cic(x.c)} ${esc(lbS(x)||x.c)}<br><small class="mu">${dlab(x.d)}</small></span><b class="out">${fm(x.a)}</b></div>`:`<div class="amt"><span>RM</span><input id="ca" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" value="${m?fmtA(m.a):""}" oninput="amtIn(this)"></div>`}
+<div class="lb">Relief</div>${sel}<p class="mu" id="chn" style="margin:6px 0 0;font-size:13px"></p>
+${x?"":`<div class="f" style="margin-top:12px"><div><label>Date paid</label><input id="cd" type="date" value="${m?m.d:(y==TODAY.slice(0,4)?TODAY:y+"-12-31")}"></div><div><label>Description</label><input id="cn2" maxlength="40" placeholder="e.g. EPF Jan–Dec" value="${esc(m?m.n:"")}"></div></div>`}
+${rk}<p class="pe" id="ce"></p>
+<div class="sf"><button type="button" class="p big" onclick="saveClaim()">${x&&!x.tr||!x&&!m?"Save claim":"Save changes"}</button>${x?(x.tr?`<button type="button" class="dbtn" onclick="tUntag()">Remove</button>`:`<button type="button" class="dbtn" onclick="closeSheet();tNx('${x.id}')">Not claimable</button>`):m?`<button type="button" class="dbtn" onclick="closeSheet();tDel('${m.id}')">Delete</button>`:""}</div>`);tHint()}
+function saveClaim(){const k=$("#ck").value,e=$("#ce"),y=mo.slice(0,4),T=tY(y),rk=$("#crk").checked;if(!k){e.textContent="Choose a relief.";return}
+if(CX.tx){const x=S.tx.find(z=>z.id==CX.tx);if(!x)return;x.tr=k;x.rk=rk}else{const a=amtV($("#ca").value),d=$("#cd").value,n=$("#cn2").value.trim()||trName(k);if(!(a>0)||!d){e.textContent="Enter an amount and a date.";return}
+if(!d.startsWith(y)){e.textContent="The date must be in "+y+".";return}const o={k,a,d,n,rk};if(CX.id)Object.assign(T.m.find(z=>z.id==CX.id),o);else T.m.push({id:uid(),...o})}
+save();closeSheet();render();toast("Claim saved")}
+function tUntag(){const x=S.tx.find(z=>z.id==CX.tx);if(x){delete x.tr;delete x.rk}save();closeSheet();render();toast("Removed from tax reliefs")}
+function tSum(){const y=mo.slice(0,4),T=tY(y),R=tCalc(y),rw=a=>`<tr>${a.map((x,k)=>`<td class="${k?"r":""}">${x}</td>`).join("")}</tr>`,
+fx=[["Individual",9000]].concat(T.sp?[["Spouse",4000]]:[],+T.k1?[["Children under 18 ("+T.k1+")",2000*T.k1]]:[],+T.k2?[["Children 18+ in diploma/degree ("+T.k2+")",8000*T.k2]]:[]);
+const h=`<!doctype html><html><head><meta charset="utf-8"><title>Tax relief summary YA ${y}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px;margin:0}h2{font-size:14px;margin:22px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}small{color:#666}@media print{body{margin:0}}</style></head><body>
+<h1>Tax relief summary — YA ${y}</h1><small>Poketlah · generated ${TODAY} · estimate using LHDN YA 2026 limits; check hasil.gov.my before filing</small>
+<h2>Automatic reliefs</h2><table>${fx.map(f=>rw([f[0],fm(f[1])])).join("")}${rw(["<b>Subtotal</b>","<b>"+fm(R.fx)+"</b>"])}</table>
+<h2>Claimed reliefs</h2><table><tr><th>Relief</th><th class="r">Spent</th><th class="r">Limit</th><th class="r">Claim</th></tr>${TGR.filter(g=>R.raw[g[0]]).map(g=>rw([esc(g[1]),fm(R.raw[g[0]]),fm(g[2]),"<b>"+fm(R.grp[g[0]])+"</b>"])).join("")||rw(["None","","",""])}${rw(["<b>Subtotal</b>","","","<b>"+fm(R.cl)+"</b>"])}</table>
+<h2>Estimate</h2><table>${rw(["Gross income",fm(R.inc)])}${rw(["Total relief",fm(R.fx+R.cl)])}${rw(["Chargeable income",fm(R.ch)])}${rw(["Tax after RM400 rebate (if eligible)",fm(tPay(R.ch))])}${R.zak?rw(["Zakat / fitrah rebate","−"+fm(R.zak)]):""}${rw(["<b>Estimated tax payable</b>","<b>"+fm(R.pay)+"</b>"])}${T.pcb!=null?rw(["PCB / MTD deducted",fm(T.pcb)])+rw(["<b>"+(T.pcb>=R.pay?"Estimated refund":"Estimated balance to pay")+"</b>","<b>"+fm(Math.abs(T.pcb-R.pay))+"</b>"]):""}</table>
+<h2>Claims and receipts (${R.C.length})</h2><table><tr><th>Date</th><th>Description</th><th>Relief</th><th class="r">Amount</th><th>Receipt</th></tr>${R.C.slice().reverse().map(c=>`<tr><td>${c.d}</td><td>${esc(c.n)}</td><td>${esc(trName(c.k))}</td><td class="r">${fm(c.a)}</td><td>${c.rk?"Kept":"<b>Missing</b>"}</td></tr>`).join("")}</table>
+</body></html>`;dl("poketlah-tax-relief-YA"+y+".html",h);toast("Summary downloaded. Open it and use Print to save as PDF.")}
 function render(){applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perShort();
-$("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()">${v}</button>`).join("");
-bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
+$("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["tax","Tax relief"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()">${v}</button>`).join("");
+bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv,tax:taxv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
 runSched();render();if(lkGet())lkShow("unlock");
 if(/[?&]add=/.test(location.search)){F.t=/add=i/.test(location.search)?"i":"e";try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(openTx,350)}
 (async()=>{try{const db=await claude.use("db"),u=await claude.use("user"),id=u&&await u.id();if(!db||!id)return;
