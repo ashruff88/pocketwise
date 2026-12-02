@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocketwise</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d9488"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d9488"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--cd:#fff;--tx:#1a2230;--mu:#6a7587;--bd:#e2e6ed;--ac:#2563eb;--in:#15803d;--out:#c62828;--wn:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -67,11 +67,13 @@ button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:12px;z-index:6;display:none}
 .toast button{margin-left:10px;background:none;border:0;color:var(--ac);font-weight:600;padding:0}
 .g{display:flex;flex-wrap:wrap;gap:12px}.g .k{flex:1 1 180px;box-sizing:border-box}.k b{white-space:nowrap}
+nav{flex-wrap:wrap;overflow:visible}
+@media(max-width:700px){nav button{flex:1 1 22%;padding:9px 4px;font-size:13px}}
 </style></head><body><div class="w">
 <div class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 40" width="40" height="40" aria-label="Pocketwise"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lgg)"/><rect x="9" y="22" width="5" height="9" rx="2.5" fill="#fff" opacity=".55"/><rect x="17.5" y="16" width="5" height="15" rx="2.5" fill="#fff" opacity=".8"/><rect x="26" y="9" width="5" height="22" rx="2.5" fill="#fff"/></svg><div><h1>Pocketwise</h1><small>Personal budget</small></div></div><span><select id="scp"><option value="">All spending</option><option value="p">Personal</option><option value="h">Household</option></select> <input type="month" id="mo"> <button onclick="rep()">Report</button></span></div>
 <nav id="nav"></nav><div id="app"></div><div class="toast" id="toast"></div><button class="fab" aria-label="Add transaction" onclick="tab='tx';ed=null;render();scrollTo(0,0);setTimeout(()=>$('#fa').focus(),50)">+</button>
 <div class="card mu"><small>Data is saved privately to your account when available, otherwise in this browser. </small>
-<button onclick="expJ()">Backup (JSON)</button> <button onclick="expC()">Export CSV</button> <button onclick="document.getElementById('impc').click()">Import CSV</button><input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"> <button onclick="rep()">Monthly report</button>
+<button onclick="expJ()">Backup (JSON)</button> <button onclick="expC()">Export CSV</button> <button onclick="document.getElementById('impc').click()">Import CSV</button><input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"> <button onclick="rep()">Monthly report</button> <button onclick="gBtn()">Google sync</button> <small id="gst" class="mu"></small>
 <button onclick="document.getElementById('imp').click()">Restore</button><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)"></div>
 </div>
 <script>
@@ -88,7 +90,7 @@ let S={tx:[],bud:{},sch:[]},ref=null,mo=TODAY.slice(0,7),tab="dash",ed=null,q=""
 F={t:"e",d:TODAY},SF={t:"e",f:"m",s:TODAY};
 try{const l=localStorage.getItem("bud1");if(l)S=JSON.parse(l)}catch(e){}
 applyCats();
-function save(){try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
+function save(){clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
 if(ref)ref.set({json:JSON.stringify(S)}).catch(()=>{})}
 const opts=(t,s)=>(t=="i"?CI:CE).map(c=>`<option ${c==s?"selected":""} value="${esc(c)}">${esc(c)}</option>`).join("");
 const tsel=(id,t,fn)=>`<select id="${id}" onchange="${fn}"><option value="e" ${t=="e"?"selected":""}>Expense</option><option value="i" ${t=="i"?"selected":""}>Income</option></select>`;
@@ -262,5 +264,28 @@ runSched();render();
 ref=db.doc("data/users/"+id+"/budget");const s=await ref.get();
 if(s.exists){const j=JSON.parse(s.data().json);if(j&&Array.isArray(j.tx)){S=j;applyCats()}}else await ref.set({json:JSON.stringify(S)});
 runSched();render()}catch(e){}})();
+
+/* Google sync (Drive app-data folder) */
+var gtok=null,gt=0,gfile=null,gcl=null,ge='';
+function gs(m){var e=document.getElementById('gst');if(e)e.textContent=m}
+async function gf(u,o){o=o||{};var r=await fetch(u,Object.assign({},o,{headers:Object.assign({Authorization:'Bearer '+gtok},o.headers||{})}));if(r.status==401){gtok=null;gs('Session expired. Tap Google sync to reconnect.');throw 0}if(!r.ok)throw 0;return r}
+function gInit(){var id=localStorage.getItem('gcid');if(!id||!window.google||!google.accounts)return false;
+if(!gcl)gcl=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email',callback:gTok,error_callback:function(){gs('Google sign-in was cancelled or blocked.')}});return true}
+function gBtn(){if(!localStorage.getItem('gcid')){var v=prompt('Paste your Google OAuth Client ID (see README):');if(!v)return;localStorage.setItem('gcid',v.trim())}
+if(!gInit())return alert('Google sign-in is still loading or unavailable. Check your connection and try again.');
+gcl.requestAccessToken({prompt:localStorage.getItem('gon')?'':'consent'})}
+async function gTok(r){if(!r||!r.access_token)return gs('Google sign-in failed.');gtok=r.access_token;localStorage.setItem('gon','1');
+try{var u=await(await gf('https://www.googleapis.com/oauth2/v3/userinfo')).json();ge=u.email||'Google account';gs('Signed in as '+ge);await gPull()}catch(e){gs('Signed in, but sync failed.')}}
+async function gPull(){var q=encodeURIComponent("name='pocketwise.json'"),r=await(await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+q)).json();
+gfile=r.files&&r.files[0]?r.files[0].id:null;
+if(gfile){var rm=await(await gf('https://www.googleapis.com/drive/v3/files/'+gfile+'?alt=media')).json(),loc=S.tx.length||S.acc.length||S.sch.length;
+if(rm&&Array.isArray(rm.tx)&&(!loc||confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.'))){S=rm;applyCats();try{localStorage.setItem('bud1',JSON.stringify(S))}catch(e){}runSched();render();gs(ge+' · synced');return}}
+await gPush()}
+async function gPush(){if(!gtok)return;var body=JSON.stringify(S);try{
+if(gfile){await gf('https://www.googleapis.com/upload/drive/v3/files/'+gfile+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:body})}
+else{var b='pw'+Date.now(),m=JSON.stringify({name:'pocketwise.json',parents:['appDataFolder']});
+var r=await(await gf('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json\r\n\r\n'+m+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'})).json();gfile=r.id}
+gs(ge+' · synced '+new Date().toLocaleTimeString())}catch(e){if(gtok)gs('Sync failed. Will retry on the next change.')}}
+if(localStorage.getItem('gon')){gs('Google sync paused. Your next tap reconnects it.');document.addEventListener('click',function(){if(!gtok&&gInit())gcl.requestAccessToken({prompt:''})},{once:true})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
