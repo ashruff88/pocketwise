@@ -196,7 +196,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </div>
-<p class="ver">Version 4 (Build 021226)</p>
+<p class="ver">Version 5.0 (Build 021226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -225,7 +225,7 @@ if(s.f=="w")return iso(new Date(y,m-1,d+7));
 return s.f=="y"?clamp(y+1,m-1,s.dom):clamp(y,m,s.dom)}
 function runSched(){let ch=0;S.sch.forEach(s=>{let n=0;
 while(s.on&&s.next<=TODAY&&(!s.end||s.next<=s.end)&&n++<400){
-S.tx.push({id:uid(),d:s.next,t:s.t,a:s.a,c:s.c,n:"",l:[s.n],sid:s.id,w:s.w,ac:s.ac,to:s.to});s.next=adv(s,s.next);ch=1}
+S.tx.push({id:uid(),d:s.next,t:s.t,a:s.a,c:s.c,n:"",l:[s.n,...(s.l||[]).filter(z=>z!=s.n)],sid:s.id,w:s.w,ac:s.ac,to:s.to});s.next=adv(s,s.next);ch=1}
 if(s.end&&s.next>s.end)s.on=false});if(ch)save()}
 function upcoming(){const o=[],lim=iso(new Date(Date.now()+30*864e5));
 S.sch.filter(s=>s.on).forEach(s=>{let n=s.next,i=0;
@@ -321,7 +321,7 @@ return`<p class="mu" style="margin-top:0">Showing ${y}. Change the period to swi
 <div class="card sc"><h2>${y} by month</h2><table style="width:100%;border-collapse:collapse;min-width:420px"><tr class="mu" style="text-align:right"><th style="text-align:left">Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr>${rows.map(r=>`<tr style="text-align:right;border-top:1px solid var(--bd)"><td style="text-align:left;padding:6px 0">${MN[r[0]-1]}</td><td class="in">${fm(r[1])}</td><td class="out">${fm(r[2])}</td><td class="${r[1]<r[2]?"out":""}">${fm(r[1]-r[2])}</td></tr>`).join("")}<tr style="text-align:right;font-weight:600;border-top:2px solid var(--bd)"><td style="text-align:left;padding:6px 0">Total</td><td>${fm(ti)}</td><td>${fm(te)}</td><td>${fm(net)}</td></tr></table></div>
 <div class="card"><h2>${y} spending by category</h2>${cs.length?cs.map(c=>`<div style="margin-bottom:9px"><div class="r" style="border:0;padding:0"><span>${cic(c)} ${esc(c)}</span><span>${fm(sp[c])} <small>${Math.round(sp[c]/te*100)}%</small></span></div><div class="bar"><i style="width:${sp[c]/te*100}%"></i></div></div>`).join(""):`<span class="mu">No expenses recorded this year.</span>`}</div>`}
 // actions
-function stype(v){if(v=='t'&&S.acc.length<2){alert('Add at least two accounts in the Accounts tab first.');$('#st').value=SF.t;return}SF.t=v;const t=v=='t';$('#scw').style.display=t?'none':'';$('#sf1').style.display=$('#sf2').style.display=t?'':'none';if(!t)$('#sc').innerHTML=opts(v)}
+function stype(v){if(v=='t'&&S.acc.length<2){alert('Add at least two accounts in the Accounts tab first.');$('#st').value=SF.t;return}SF.t=v;const t=v=='t';$('#scw').style.display=t?'none':'';$('#sf1').style.display=$('#sf2').style.display=t?'':'none';$('#lbx').style.display=t?'none':'';if(!t)$('#sc').innerHTML=opts(v)}
 function rep(){const l=PL(),B=bdS(),i=sum(l.filter(x=>x.t=='i')),e=sum(l.filter(x=>x.t=='e')),sp=bySum(l,'e'),pv=bySum(PLprev(),'e'),ic=bySum(l,'i'),cs=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]),
 mn=RG?perLabel():['January','February','March','April','May','June','July','August','September','October','November','December'][+mo.slice(5)-1]+' '+mo.slice(0,4),
 tr=l.filter(x=>x.t!='t').sort((a,b)=>a.d<b.d?-1:1),top=tr.filter(x=>x.t=='e').sort((a,b)=>b.a-a.a).slice(0,5),scp={'':'All spending',p:'Personal',h:'Household'}[SC],
@@ -456,7 +456,7 @@ function closeSheet(){$('#ov').classList.remove('open');$('#sheet').classList.re
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
 function openMore(){showSheet(`<div class="sh-h"><b>More</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>${MORE.map(m=>`<button type="button" class="mrow ${tab==m[0]?'on':''}" onclick="go('${m[0]}')">${mi(m[0])}<span><b>${m[1]}</b><small>${m[2]}</small></span><i>&#8250;</i></button>`).join('')}<button type="button" class="mrow" onclick="lkMenu()">${mi('lock')}<span><b>App lock</b><small>${lkGet()?"On · change or turn off":"Off · protect with a PIN"}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="openReview(mo)">${mi('review')}<span><b>Month in review</b><small>Summary of ${mfull(mo)}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();rep()">${mi('rep')}<span><b>Report</b><small>Download a printable report for this period</small></span><i>&#8250;</i></button>`)}
 function catsFor(t){const L=t=='i'?CI:CE,rec=[];for(let i=S.tx.length-1;i>=0&&rec.length<L.length&&i>S.tx.length-250;i--){const c=S.tx[i].c;if(S.tx[i].t==t&&L.includes(c)&&!rec.includes(c))rec.push(c)}return[...rec,...L.filter(c=>!rec.includes(c))]}
-function openTx(id){ed=id||null;LM=false;const x=ed?S.tx.find(z=>z.id==ed):null;LS=x?[...(x.l||[])]:[];
+function openTx(id){ed=id||null;LM=false;LSf=null;const x=ed?S.tx.find(z=>z.id==ed):null;LS=x?[...(x.l||[])]:[];
 if(x)F={t:x.t,d:x.d,c:x.c,a:x.a,n:x.n,w:x.w,k:x.ac};else F={t:F.t=='i'?'i':'e',d:TODAY,k:F.k||S.la};
 txSheet();setTimeout(()=>{const a=$('#fa');if(a&&!ed)a.focus()},280)}
 const amtV=v=>parseFloat(String(v).replace(/,/g,"")),fmtA=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -566,7 +566,7 @@ ${big?`<div class="r"><span>Largest expense<br><small>${esc(big.c)} · ${dlab(bi
 <div class="sf"><button type="button" class="p big" onclick="rvDone('${m}');closeSheet();render()">Done</button>${needCopy?`<button type="button" onclick="rvDone('${m}');copyB2('${y}');closeSheet()" style="border-radius:14px;padding:0 14px">Copy limits to ${nextY}</button>`:`<button type="button" onclick="rvDone('${m}');go('bud')" style="border-radius:14px;padding:0 14px">Review budget</button>`}</div>`)}
 function copyB2(y){const n=String(+y+1);(S.byr=S.byr||{})[n]=Object.assign({},S.bud,(S.byr||{})[y]||{});save();toast("Limits copied to "+n)}
 /* labels */
-let LS=[],LM=false;
+let LS=[],LM=false,LSf=null;
 const lbS=x=>[...(x.l||[]),x.n].filter(Boolean).join("; "),
 lbAll=()=>{const a=[...(S.lb||[])];S.tx.forEach(x=>(x.l||[]).forEach(l=>{if(!a.includes(l))a.push(l)}));return a};
 function lbHtml(){const all=lbAll();return`<div class="lb lbh">Labels${all.length?`<button type="button" class="lk" onclick="LM=!LM;lbRe()">${LM?"Done":"Edit"}</button>`:""}</div><div class="chips">${all.map(l=>`<button type="button" class="chip lc ${LS.includes(l)&&!LM?"on":""}" data-l="${esc(l)}" onclick="lbTap(this.dataset.l)">${esc(l)}${LM?'<b class="lx">&#10005;</b>':""}</button>`).join("")||'<span class="mu">No labels yet. Add one below.</span>'}</div><div class="lbn"><input id="lbn" maxlength="24" autocomplete="off" placeholder="New label, e.g. Tesco, Trip" onkeydown="if(event.key==='Enter'){event.preventDefault();lbAdd()}"><button type="button" onclick="lbAdd()">Add</button></div>`}
@@ -575,8 +575,8 @@ function lbTap(l){if(LM)return delLabel(l);LS=LS.includes(l)?LS.filter(z=>z!=l):
 function lbAdd(){const i=$("#lbn"),v=i.value.trim().replace(/\s+/g," ").slice(0,24);if(!v)return;const f=lbAll().find(z=>z.toLowerCase()==v.toLowerCase())||v;
 S.lb=S.lb||[];if(!S.lb.includes(f))S.lb.push(f);if(!LS.includes(f))LS=[...LS,f];save();lbRe();const n=$("#lbn");if(n)n.focus()}
 function delLabel(l){const n=S.tx.filter(x=>(x.l||[]).includes(l)).length;if(!confirm('Remove the label "'+l+'"'+(n?" from "+n+" transaction"+(n>1?"s":""):"")+"?"))return;
-S.lb=(S.lb||[]).filter(z=>z!=l);S.tx.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});LS=LS.filter(z=>z!=l);save();lbRe();render()}
-function render(){applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perShort();
+S.lb=(S.lb||[]).filter(z=>z!=l);S.tx.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});S.sch.forEach(x=>{if(x.l)x.l=x.l.filter(z=>z!=l)});LS=LS.filter(z=>z!=l);save();lbRe();render()}
+function render(){if(tab!='sch')LSf=null;applyTheme();{const e=$("#stor");if(e)e.textContent=ref?"Saved to your Claude account.":(typeof gtok!="undefined"&&gtok?"Synced with your Google Drive.":"Saved on this device only. Back up regularly.")}S.tx.forEach(x=>{if(!x.l){x.l=[];const n=(x.n||"").replace(/ \(scheduled\)$/,"").trim();if(n&&n.length<=30){x.l=[n];x.n=""}}});applyTheme();$("#plab").textContent=perShort();
 $("#nav").innerHTML=[["dash","Dashboard"],["tx","Transactions"],["bud","Budget"],["sch","Scheduled"],["acc","Accounts"],["goals","Goals"],["lbl","Labels"],["year","Year"]].map(([k,v])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';ed=null;es=null;render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIc[k]}</svg>${v}</button>`).join("");
 bnav();{const A=$("#app"),ch=tab!==window.LT;window.LT=tab;A.classList.toggle("tin",ch);A.classList.toggle("dsh",tab=="dash");A.dataset.tab=tab}const rb=S.bud;S.bud=bdS();try{$("#app").innerHTML={dash,tx:txv,bud,sch:sch2,acc:accs,goals,year,lbl:lblv}[tab]();if(tab=="tx")lst()}finally{S.bud=rb}tipify()}
 runSched();render();if(lkGet())lkShow("unlock");
@@ -590,11 +590,11 @@ function editSch(id){const s=S.sch.find(z=>z.id==id);es=id;SF.t=s.t;render();scr
 function addSch(){const a=amtV($("#sa").value),n=$('#sn').value.trim(),s=$('#ss').value,t=SF.t;
 if(!(a>0)||!n||!s)return alert('Enter a name, amount and date.');
 if(t=='t'&&(!$('#sfa').value||$('#sfa').value==$('#sfb').value))return alert('Choose two different accounts.');
-const o={n,t,a,c:t=='t'?'Transfer':$('#sc').value,f:$('#sf').value,next:s,dom:Number(s.slice(8)),end:$('#se').value,ac:t=='t'?$('#sfa').value:($('#sk')?$('#sk').value:''),to:t=='t'?$('#sfb').value:''};
+const o={n,t,a,l:t=='t'?[]:[...LS],c:t=='t'?'Transfer':$('#sc').value,f:$('#sf').value,next:s,dom:Number(s.slice(8)),end:$('#se').value,ac:t=='t'?$('#sfa').value:($('#sk')?$('#sk').value:''),to:t=='t'?$('#sfb').value:''};
 if(es){Object.assign(S.sch.find(z=>z.id==es),o);es=null}else S.sch.push({id:uid(),on:true,...o});
-SF={t,f:'m',s:TODAY};runSched();save();render()}
+SF={t,f:'m',s:TODAY};LSf=null;LM=false;runSched();save();render()}
 function sch2(){const mq=s=>s.a*({m:1,w:52/12,y:1/12}[s.f]),A=S.sch.filter(s=>s.on&&(!SC||(s.w||'p')==SC)),ti=A.filter(s=>s.t=='i').reduce((a,s)=>a+mq(s),0),te=A.filter(s=>s.t=='e').reduce((a,s)=>a+mq(s),0),
-e=S.sch.find(z=>z.id==es),fq={m:'Monthly',w:'Weekly',y:'Yearly'},T=SF.t=='t';
+e=S.sch.find(z=>z.id==es);if(LSf!==(es||'new')){LS=e?[...(e.l||[])]:[];LSf=es||'new';LM=false}const fq={m:'Monthly',w:'Weekly',y:'Yearly'},T=SF.t=='t';
 return`<div class="k hero"><small>Net / month</small><b class="${ti-te<0?"neg":""}">${fm(ti-te)}</b><div class="hs">Active scheduled items, averaged per month</div><div class="hm"><div><span>Income / month</span><b>${fm(ti)}</b></div><div><span>Expenses / month</span><b>${fm(te)}</b></div><div><span>Expenses / year</span><b>${fm(te*12)}</b></div></div></div>
 <p class="mu" style="margin-top:-4px"><small>Active items only. Weekly and yearly items are shown as a monthly average.</small></p>
 <div class="card"><h2>${e?'Edit scheduled transaction':'New scheduled transaction'}</h2><div class="f">
@@ -608,11 +608,12 @@ return`<div class="k hero"><small>Net / month</small><b class="${ti-te<0?"neg":"
 <div><label>${e?'Next date':'First date'}</label><input id="ss" type="date" value="${e?e.next:SF.s}"></div>
 <div><label>End date (optional)</label><input id="se" type="date" value="${e?e.end||'':''}"></div>
 
+<div id="lbx" style="grid-column:1/-1;${T?'display:none':''}">${lbHtml()}</div>
 ${S.acc.length?`<div><label>Account (income / expense)</label><select id="sk">${accOpts(e&&e.ac,1)}</select></div>`:''}
 <div><button class="p" onclick="addSch()">${e?'Save changes':'Add'}</button>${e?' <button onclick="es=null;render()">Cancel</button>':''}</div></div>
 <p class="mu" style="margin-bottom:0"><small>${e?'Changes apply to future postings only. Entries already posted are not changed.':'Due items post automatically when you open the app. A past first date backfills missed entries.'}</small></p></div>
 <div class="card"><h2>Active &amp; paused</h2>${S.sch.length?S.sch.map(s=>`<div class="si${s.on?'':' off'}"><div class="sh"><b>${esc(s.n)}</b><b class="${s.t=='i'?'in':s.t=='t'?'mu':'out'}">${fm(s.a)}</b></div>
-<div class="sm"><span class="tg">${fq[s.f]}</span><span class="tg">${s.t=='t'?esc(an(s.ac))+' → '+esc(an(s.to)):cic(s.c)+' '+esc(s.c)}</span>${s.on?'':'<span class="tg">Paused</span>'}</div>
+<div class="sm"><span class="tg">${fq[s.f]}</span><span class="tg">${s.t=='t'?esc(an(s.ac))+' → '+esc(an(s.to)):cic(s.c)+' '+esc(s.c)}</span>${s.on?'':'<span class="tg">Paused</span>'}${(s.l||[]).map(l=>`<span class="tg">${esc(l)}</span>`).join('')}</div>
 <div class="sn2">${s.on?'Next: '+s.next:'Paused or ended'}${s.end?' · ends '+s.end:''}</div>
 <div class="sa"><button onclick="editSch('${s.id}')">Edit</button><button onclick="tgl('${s.id}')">${s.on?'Pause':'Resume'}</button><button class="x" onclick="delSch('${s.id}')">Delete</button></div></div>`).join(''):'<span class="mu">None yet. Add rent, loans, subscriptions or salary.</span>'}</div>`}
 /* Google sync (Drive app-data folder) */
