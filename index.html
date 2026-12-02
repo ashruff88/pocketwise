@@ -76,15 +76,23 @@ nav{flex-wrap:wrap;overflow:visible}
 .sn2{font-size:13px;color:var(--mu)}
 .ci{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,currentColor 13%,transparent);color:var(--out);vertical-align:middle;margin-right:8px;flex:none}
 .ci.ii{color:var(--ac)}.ci.tr{color:var(--mu)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.fg>div>small{display:block;color:var(--mu);font-size:12px;font-weight:500;margin-bottom:6px}
+.fb{display:flex;gap:6px}.fb button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
+.fn{font-size:12px;color:var(--mu);margin:14px 0 0;line-height:1.5}.fn:empty{display:none}
 .ci svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tg .ci,.al .ci{width:18px;height:18px;border-radius:6px;margin-right:4px}.tg .ci svg,.al .ci svg{width:11px;height:11px}
 .sa{display:flex;gap:8px;margin-top:10px}.sa button{padding:6px 12px;font-size:13px}.sa .x{margin-left:auto;border:1px solid var(--bd);color:var(--out)}
 </style></head><body><div class="w">
 <div class="top"><div class="brand"><svg class="lg" viewBox="0 0 40 40" width="40" height="40" aria-label="Pocketwise"><g transform="scale(.41667)"><rect width="96" height="96" rx="24" fill="#202FA5"/><path d="M20 26H76V56C76 71 64 82 48 82C32 82 20 71 20 56Z" fill="#ffffff"/><line x1="28" y1="33" x2="68" y2="33" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><polyline points="32,46 40,64 48,50 56,64 64,42" fill="none" stroke="#202FA5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="42" r="5" fill="#fbbf24"/></g></svg><div><h1>Pocketwise</h1><small>Personal budget</small></div></div><span><select id="scp"><option value="">All spending</option><option value="p">Personal</option><option value="h">Household</option></select> <input type="month" id="mo"> <button onclick="rep()">Report</button></span></div>
 <nav id="nav"></nav><div id="app"></div><div class="toast" id="toast"></div><button class="fab" aria-label="Add transaction" onclick="tab='tx';ed=null;render();scrollTo(0,0);setTimeout(()=>$('#fa').focus(),50)">+</button>
-<div class="card mu"><small>Data is saved privately to your account when available, otherwise in this browser. </small>
-<button onclick="expJ()">Backup (JSON)</button> <button onclick="expC()">Export CSV</button> <button onclick="document.getElementById('impc').click()">Import CSV</button><input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"> <button onclick="rep()">Monthly report</button> <button onclick="gBtn()">Google sync</button> <small id="gst" class="mu"></small> <small class="mu">build 2 Dec v2</small>
-<button onclick="document.getElementById('imp').click()">Restore</button><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)"></div>
+<div class="card ft"><h2>Data &amp; backup</h2><div class="fg">
+<div><small>Backup</small><div class="fb"><button onclick="expJ()">Backup</button><button onclick="document.getElementById('imp').click()">Restore</button></div></div>
+<div><small>Spreadsheet (CSV)</small><div class="fb"><button onclick="expC()">Export</button><button onclick="document.getElementById('impc').click()">Import</button></div></div>
+<div><small>Report</small><div class="fb"><button onclick="rep()">Monthly report</button></div></div>
+<div><small>Google Drive</small><div class="fb"><button onclick="gBtn()">Google sync</button></div></div></div>
+<input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
+<p class="fn" id="gst"></p>
+<p class="fn">Your data is saved privately to your account when available, otherwise in this browser. Restore replaces your current data, so back up first.</p><p class="fn">Build 2 Dec v3</p></div>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
