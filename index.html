@@ -208,7 +208,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </details>
-<p class="ver">Version 7.1 (Build 031226)</p>
+<p class="ver">Version 7.3 (Build 031226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -226,7 +226,7 @@ let S={tx:[],bud:{},sch:[]},ref=null,mo=TODAY.slice(0,7),tab="dash",ed=null,q=""
 F={t:"e",d:TODAY},SF={t:"e",f:"m",s:TODAY};
 try{const l=localStorage.getItem("bud1");if(l)S=JSON.parse(l)}catch(e){}
 applyCats();
-function save(){clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
+function save(){S.ts=Date.now();clearTimeout(gt);if(gtok)gt=setTimeout(gPush,1500);try{localStorage.setItem("bud1",JSON.stringify(S))}catch(e){}
 if(ref)ref.set({json:JSON.stringify(S)}).catch(()=>{})}
 const opts=(t,s)=>(t=="i"?CI:CE).map(c=>`<option ${c==s?"selected":""} value="${esc(c)}">${esc(c)}</option>`).join("");
 const tsel=(id,t,fn)=>`<select id="${id}" onchange="${fn}"><option value="e" ${t=="e"?"selected":""}>Expense</option><option value="i" ${t=="i"?"selected":""}>Income</option></select>`;
@@ -317,7 +317,7 @@ ${none.length?`<div class="dh">${set.length?"No limit set":"Categories"}</div>`+
 ${RG?"":`<p class="mu" style="margin:12px 0 0"><button onclick="copyB()">Copy limits to ${+mo.slice(0,4)+1}</button></p>`}</div>${catCard()}`}
 function openBud(i){const c=CE[i],b=+S.bud[c]||0;showSheet(`<div class="sh-h"><b>${esc(c)} limit</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div><div class="lb" style="margin-top:4px">Monthly limit</div><div class="amt"><span>RM</span><input id="bv" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" value="${b?fmtA(b):""}" oninput="amtIn(this)" onkeydown="if(event.key=='Enter')saveB(${i})"></div><p class="mu" style="text-align:center;margin:0"><small>Applies to every month of ${mo.slice(0,4)}.</small></p><div class="sf"><button type="button" class="p big" onclick="saveB(${i})">Save limit</button>${b?`<button type="button" class="dbtn" onclick="setB(${i},0);closeSheet()">Remove</button>`:""}</div>`);setTimeout(()=>{const e=$("#bv");if(e)e.focus()},280)}
 function saveB(i){setB(i,amtV($("#bv").value)||0);closeSheet()}
-function applyCats(){CI=(S.cats&&S.cats.i)||CI0;CE=(S.cats&&S.cats.e)||CE0;S.goals=S.goals||[];S.acc=S.acc||[];S.fu=S.fu||[];S.vh=S.vh||[]}
+function applyCats(){CI=(S.cats&&S.cats.i)||CI0;CE=(S.cats&&S.cats.e)||CE0;S.goals=S.goals||[];S.acc=S.acc||[];S.fu=S.fu||[];S.vh=S.vh||[];S.sch=S.sch||[];S.bud=S.bud||{}}
 let CATO=false;
 function catCard(){const ch=(t,L)=>L.map((c,i)=>`<span style="display:inline-block;margin:3px 6px 3px 0;padding:2px 4px 2px 10px;border:1px solid var(--bd);border-radius:14px">${cic(c)} ${esc(c)}<button class="x" onclick="delCat('${t}',${i})">✕</button></span>`).join("");
 return`<details class="card" ${CATO?"open":""} ontoggle="CATO=this.open"><summary class="dsum">Categories</summary><div class="f" style="margin:12px 0 8px"><input id="cn" placeholder="New category name"><select id="ct"><option value="e">Expense</option><option value="i">Income</option></select><button class="p" onclick="addCat()">Add</button></div><small class="mu">Expense</small><div>${ch("e",CE)}</div><small class="mu">Income</small><div>${ch("i",CI)}</div><small class="mu">Removing a category keeps it on existing transactions.</small></details>`}
@@ -467,7 +467,7 @@ function go(k){tab=k;ed=null;es=null;closeSheet();render();scrollTo(0,0)}
 function bnav(){const b=(k,l)=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc[k]}</svg><span>${l}</span></button>`;
 $('#bnav').innerHTML=b('dash','Home')+b('tx','Activity')+'<button class="add" aria-label="Add" onclick="addNew()">+</button>'+b('bud','Budget')+`<button class="${MORE.some(m=>m[0]==tab)?'on':''}" onclick="openMore()">${upcoming().some(u=>u.d<=addDays(TODAY,3))?'<i class="bdg"></i>':''}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NIc.more}</svg><span>More</span></button>`}
 function showSheet(h){$('#sheet').innerHTML=h;$('#ov').classList.add('open');$('#sheet').classList.add('open')}
-function closeSheet(){$('#ov').classList.remove('open');$('#sheet').classList.remove('open')}
+function closeSheet(){$('#ov').classList.remove('open');$('#sheet').classList.remove('open');setTimeout(()=>{const h=$('#sheet');if(h&&!h.classList.contains('open'))h.innerHTML=''},400)}
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
 function openMore(){showSheet(`<div class="sh-h"><b>More</b><button type="button" class="cl" aria-label="Close" onclick="closeSheet()">&#10005;</button></div>${MORE.map(m=>`<button type="button" class="mrow ${tab==m[0]?'on':''}" onclick="go('${m[0]}')">${mi(m[0])}<span><b>${m[1]}</b><small>${m[2]}</small></span><i>&#8250;</i></button>`).join('')}<button type="button" class="mrow" onclick="lkMenu()">${mi('lock')}<span><b>App lock</b><small>${lkGet()?"On · change or turn off":"Off · protect with a PIN"}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="openReview(mo)">${mi('review')}<span><b>Month in review</b><small>Summary of ${mfull(mo)}</small></span><i>&#8250;</i></button><button type="button" class="mrow" onclick="closeSheet();rep()">${mi('rep')}<span><b>Report</b><small>Download a printable report for this period</small></span><i>&#8250;</i></button>`)}
 function catsFor(t){const L=t=='i'?CI:CE,rec=[];for(let i=S.tx.length-1;i>=0&&rec.length<L.length&&i>S.tx.length-250;i--){const c=S.tx[i].c;if(S.tx[i].t==t&&L.includes(c)&&!rec.includes(c))rec.push(c)}return[...rec,...L.filter(c=>!rec.includes(c))]}
@@ -563,7 +563,7 @@ const pl=F.filter(e=>e.l>0),pls=pl.reduce((a,e)=>a+e.l,0);
 return{L,F,T,EF,fe:sum(F),te:sum(T),lit:F.reduce((a,e)=>a+(e.l||0),0),km,eff:lt?km/lt:0,cpk:km?cs/km:0,ppl:pls?sum(pl)/pls:0}}
 let FQ=[];
 function fuQuickList(){const m={};S.fu.filter(e=>e.k=='t'&&e.w).forEach(e=>{const k=e.w+'|'+e.a,o=m[k]=m[k]||{w:e.w,a:e.a,n:0,d:''};o.n++;if(e.d>o.d)o.d=e.d});return Object.values(m).sort((a,b)=>b.n-a.n||(a.d<b.d?1:-1)).slice(0,6)}
-function fuQuick(i){const q=FQ[i];if(!q)return;const v=(S.vh||[]).some(z=>z.id==(FV||S.lv))?(FV||S.lv):'';FU={k:'t',d:TODAY,a:fmtA(q.a),w:q.w,v,ac:S.la||'',rec:true};fuSave();const e=S.fu[S.fu.length-1],t=S.tx.find(z=>z.id==e.tx);toast('Toll added · '+fm(q.a),'Undo',()=>{S.fu=S.fu.filter(z=>z!=e);if(t)S.tx=S.tx.filter(z=>z!=t);save();render()})}
+function fuQuick(i){const q=FQ[i];if(!q)return;const v=(S.vh||[]).some(z=>z.id==(FV||S.lv))?(FV||S.lv):'';FU={k:'t',d:TODAY,a:fmtA(q.a),w:q.w,v,ac:S.la||'',rec:true};fuSave(1);const e=S.fu[S.fu.length-1],t=S.tx.find(z=>z.id==e.tx);toast('Toll added · '+fm(q.a),'Undo',()=>{S.fu=S.fu.filter(z=>z!=e);if(t)S.tx=S.tx.filter(z=>z!=t);save();render()})}
 let QE=false,QD={};
 function fuQL(){if(S.qt&&S.qt.some(q=>!q.w.includes('→')&&WS(q.w)[1])){S.qt.forEach(q=>{const p=WS(q.w);if(p[1])q.w=p[0]+' → '+p[1]});save()}if(!S.qt){S.qt=fuQuickList().map(q=>({id:uid(),w:q.w,a:q.a}));if(S.qt.length)save()}return S.qt}
 function qtTap(i){if(QE)openQt(FQ[i].id);else fuQuick(i)}
@@ -620,7 +620,7 @@ ${vh.length?`<div class="lb">Vehicle</div><div class="chips">${vh.map(v=>`<butto
 ${S.acc.length?`<details class="md"><summary>More details</summary><div class="f" style="margin-top:10px"><div><label>Account</label><select id="fuk">${accOpts(x.ac,1)}</select></div></div></details>`:''}
 <p class="pe" id="fe"></p><div class="sf"><button type="button" class="p big" onclick="fuSave()">${x.id?'Save changes':f?'Add fill-up':'Add toll'}</button>${x.id?`<button type="button" class="dbtn" onclick="closeSheet();fuDel('${x.id}')">Delete</button>`:''}</div>`);dsync();fuP()}
 function fuCat(){return CE.includes('Transport')?'Transport':CE[0]}
-function fuSave(){fuSnap();const x=FU,a=amtV(x.a),d=x.d;if(!(a>0)||!d){const e=$('#fe');if(e)e.textContent='Enter an amount and a date.';return}
+function fuSave(q){if(!q)fuSnap();const x=FU,a=amtV(x.a),d=x.d;if(!(a>0)||!d){const e=$('#fe');if(e)e.textContent='Enter an amount and a date.';return}
 const f=x.k=='f',o={k:x.k,d,a,v:x.v||'',ac:x.ac||''};
 if(f){o.l=amtV(x.l)||0;o.o=parseInt(String(x.o).replace(/\D/g,''),10)||0;o.full=!!x.full}else o.w=(x.tf!==undefined||x.tt!==undefined?[x.tf,x.tt].map(z=>(z||'').trim()).filter(Boolean).join(' → '):(x.w||'')).trim();
 let e=x.id?S.fu.find(z=>z.id==x.id):null;if(e){['l','o','full','w'].forEach(k=>delete e[k]);Object.assign(e,o)}else{e={id:uid(),...o};S.fu.push(e)}
@@ -767,7 +767,7 @@ return`<div class="k hero"><small>Net / month</small><b class="${ti-te<0?"neg":"
 <div class="sa"><button onclick="editSch('${s.id}')">Edit</button><button onclick="tgl('${s.id}')">${s.on?'Pause':'Resume'}</button><button class="x" onclick="delSch('${s.id}')">Delete</button></div></div>`).join(''):'<span class="mu">None yet. Add rent, loans, subscriptions or salary.</span>'}</div>`}
 /* Google sync (Drive app-data folder) */
 var gtok=null,gt=0,gfile=null,gcl=null,ge='';
-function gs(m){var e=document.getElementById('gst');if(e)e.textContent=m}
+function gs(m){var e=document.getElementById('gst');if(e)e.textContent=m;gUpd()}
 async function gf(u,o){o=o||{};var r=await fetch(u,Object.assign({},o,{headers:Object.assign({Authorization:'Bearer '+gtok},o.headers||{})}));if(r.status==401){gtok=null;gs('Session expired. Tap Google sync to reconnect.');throw 0}if(!r.ok)throw 0;return r}
 function gInit(){var id=localStorage.getItem('gcid');if(!id||!window.google||!google.accounts)return false;
 if(!gcl)gcl=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email',callback:gTok,error_callback:function(){gs('Google sign-in was cancelled or blocked.')}});return true}
@@ -778,14 +778,22 @@ async function gTok(r){if(!r||!r.access_token)return gs('Google sign-in failed.'
 try{var u=await(await gf('https://www.googleapis.com/oauth2/v3/userinfo')).json();ge=u.email||'Google account';gs('Signed in as '+ge);await gPull()}catch(e){gs('Signed in, but sync failed.')}}
 async function gPull(){var q=encodeURIComponent("name='pocketwise.json'"),r=await(await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+q)).json();
 gfile=r.files&&r.files[0]?r.files[0].id:null;
-if(gfile){var rm=await(await gf('https://www.googleapis.com/drive/v3/files/'+gfile+'?alt=media')).json(),loc=S.tx.length||S.acc.length||S.sch.length;
-if(rm&&Array.isArray(rm.tx)&&(!loc||confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.'))){S=rm;applyCats();try{localStorage.setItem('bud1',JSON.stringify(S))}catch(e){}runSched();render();gs(ge+' · synced');return}}
+if(gfile){var rm=await(await gf('https://www.googleapis.com/drive/v3/files/'+gfile+'?alt=media')).json(),loc=S.tx.length||S.acc.length||S.sch.length||(S.fu&&S.fu.length);
+if(rm&&Array.isArray(rm.tx)){var lt=S.ts||0,rt=rm.ts||0,take;
+if(!loc)take=true;else if(lt&&rt)take=rt>lt;else take=confirm('A Google backup was found. OK = load it here (replaces this device data). Cancel = overwrite the backup with this device data.');
+if(take){S=rm;applyCats();try{localStorage.setItem('bud1',JSON.stringify(S))}catch(e){}runSched();render();gs(ge+' · synced '+new Date().toLocaleTimeString());return}}}
 await gPush()}
 async function gPush(){if(!gtok)return;var body=JSON.stringify(S);try{
 if(gfile){await gf('https://www.googleapis.com/upload/drive/v3/files/'+gfile+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:body})}
 else{var b='pw'+Date.now(),m=JSON.stringify({name:'pocketwise.json',parents:['appDataFolder']});
 var r=await(await gf('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json\r\n\r\n'+m+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--'})).json();gfile=r.id}
 gs(ge+' · synced '+new Date().toLocaleTimeString())}catch(e){if(gtok)gs('Sync failed. Will retry on the next change.')}}
+function gUpd(){var b=document.getElementById('gbt'),o=document.getElementById('gof');if(b)b.textContent=gtok?'Sync now':localStorage.getItem('gon')?'Reconnect':'Connect';if(o)o.style.display=localStorage.getItem('gon')||gtok?'':'none'}
+function gMenu(){if(gtok)gPull().catch(function(){gs('Sync failed. Try again.')});else gBtn()}
+function gOff(){if(!confirm('Turn off Google sync on this device? Your data stays on this device and in your Google Drive.'))return;try{if(gtok&&window.google&&google.accounts)google.accounts.oauth2.revoke(gtok,function(){})}catch(e){}gtok=null;gfile=null;localStorage.removeItem('gon');gs('Google sync is off.')}
+function gId(){var v=prompt('Google OAuth Client ID:',localStorage.getItem('gcid')||'');if(v===null)return;if(v.trim())localStorage.setItem('gcid',v.trim());else localStorage.removeItem('gcid');gcl=null;gs('Client ID saved. Tap Connect.')}
+(function(){var e=document.getElementById('gslot');if(e)e.innerHTML='<div><small>Google sync</small><div class="fb"><button type="button" id="gbt" onclick="gMenu()">Connect</button><button type="button" id="gof" onclick="gOff()" style="display:none">Off</button><button type="button" onclick="gId()" aria-label="Client ID">ID</button></div></div>';gUpd()})();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&gtok)gPull().catch(function(){})});
 if(localStorage.getItem('gon')){gs('Google sync paused. Your next tap reconnects it.');document.addEventListener('click',function(){if(!gtok&&gInit())gcl.requestAccessToken({prompt:''})},{once:true})}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
