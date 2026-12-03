@@ -190,6 +190,16 @@ button.p,.lk{white-space:nowrap}
 .tg.ef{color:var(--in);border-color:color-mix(in srgb,var(--in) 40%,transparent);background:color-mix(in srgb,var(--in) 10%,transparent);font-weight:600}
 .swh{display:none}@media(max-width:700px){.fa .x{display:none}.swh{display:block;margin:-6px 0 4px}}
 .r>span:first-child{min-width:0}
+.due{cursor:pointer;margin-bottom:12px;padding:14px 14px 6px;border-radius:16px;background:color-mix(in srgb,var(--wn) 9%,var(--cd));border:1px solid color-mix(in srgb,var(--wn) 28%,var(--bd));box-shadow:var(--sh)}
+.due:focus-visible{outline:2px solid color-mix(in srgb,var(--wn) 60%,transparent);outline-offset:2px}
+.duh{display:flex;align-items:center;gap:12px}.duh>span{flex:1;min-width:0}.duh b{display:block;font-size:15px}.duh small{color:var(--mu);font-size:12.5px}
+.dui{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wn);flex:none}.dui svg{min-width:0;width:20px;height:20px}
+.duc{font-style:normal;color:var(--mu);font-size:24px;line-height:1}
+.dul{margin-top:10px}.dur{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--wn) 18%,var(--bd))}
+.dud{display:flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:44px;border-radius:12px;background:var(--cd);border:1px solid var(--bd);flex:none;line-height:1.1}.dud small{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);font-weight:600}.dud b{font-size:16px}
+.dud.now{background:var(--wn);border-color:var(--wn)}.dud.now small,.dud.now b{color:#fff}
+.dun{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dun small{color:var(--mu);font-weight:400;font-size:12.5px}
+.dur>b{white-space:nowrap;font-size:14.5px}.dum{padding:8px 0 6px;border-top:1px solid color-mix(in srgb,var(--wn) 18%,var(--bd));color:var(--mu);font-size:13px;text-align:center}
 .dsum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;min-height:24px}.dsum::-webkit-details-marker{display:none}.dsum::after{content:"\203A";font-size:18px;line-height:1;transition:transform .2s;letter-spacing:0}details[open]>.dsum::after{transform:rotate(90deg)}
 .ft .ib{top:10px;right:12px}.ft:not([open]) .ib{display:none}
 body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -208,7 +218,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </details>
-<p class="ver">Version 7.3 (Build 031226)</p>
+<p class="ver">Version 7.4 (Build 031226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -248,12 +258,15 @@ let SC="";const mt=m=>S.tx.filter(x=>x.d.startsWith(m)&&(!SC||(x.w||"p")==SC)),
 bySum=(l,t)=>{const o={};l.filter(x=>x.t==t).forEach(x=>o[x.c]=(o[x.c]||0)+x.a);return o};
 function shift(m,k){const[y,mm]=m.split("-").map(Number);const d=new Date(y,mm-1+k,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)}
 // views
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dueCard(due){const tot=due.reduce((a,u)=>a+(u.s.t=='i'?0:u.s.a),0),sh=due.slice(0,4),n=due.length,rel=d=>d==TODAY?'Today':d==addDays(TODAY,1)?'Tomorrow':'';
+return`<div class="due" role="button" tabindex="0" onclick="go('sch')" onkeydown="if(event.key=='Enter')go('sch')"><div class="duh"><i class="dui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIc.sch}</svg></i><span><b>Due in the next 7 days</b><small>${n} item${n>1?'s':''}${tot?' &middot; '+fm(tot)+' to pay':''}</small></span><i class="duc">&#8250;</i></div><div class="dul">${sh.map(u=>{const x=dt(u.d),r=rel(u.d);return`<div class="dur"><span class="dud ${r=='Today'?'now':''}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b></span><span class="dun">${esc(u.s.n)}<small>${r||MN3[x.getMonth()]}${u.s.t=='t'?' &middot; Transfer':''}</small></span><b class="${u.s.t=='i'?'in':u.s.t=='t'?'mu':'out'}">${u.s.t=='i'?'+':''}${fm(u.s.a)}</b></div>`}).join('')}${n>sh.length?`<div class="dum">+ ${n-sh.length} more</div>`:''}</div></div>`}
 function dash(){const l=PL(),inc=sum(l.filter(x=>x.t=="i")),ex=sum(l.filter(x=>x.t=="e")),
 net=inc-ex,[y,m]=mo.split("-").map(Number),dim=RG?nDays():new Date(y,m,0).getDate(),cur=!RG&&mo==TODAY.slice(0,7),
 day=cur?Number(TODAY.slice(8)):dim,sp=bySum(l,"e"),tb=Object.values(S.bud).reduce((a,b)=>a+(+b||0),0),
 bs=CE.reduce((a,c)=>a+(S.bud[c]?sp[c]||0:0),0),over=CE.filter(c=>S.bud[c]&&(sp[c]||0)>S.bud[c]),
 proj=ex/day*dim,rs=cur?remS():[0,0],pv=bySum(PLprev(),"e"),left=tb-ex-rs[1],dl=cur?dim-day+1:0;
-const due=upcoming().filter(u=>u.d<=addDays(TODAY,7));let h=due.length?`<div class="al" style="cursor:pointer" onclick="go('sch')"><b>Due in the next 7 days</b><br>${due.map(u=>esc(u.s.n)+" ("+fm(u.s.a)+", "+dlab(u.d)+")").join(", ")}</div>`:"";h+=over.length?`<div class="al">⚠️ Over budget: ${over.map(c=>cic(c)+" "+esc(c)+" (+"+fm(sp[c]-S.bud[c])+")").join(", ")}</div>`:"";
+const due=upcoming().filter(u=>u.d<=addDays(TODAY,7));let h=due.length?dueCard(due):"";h+=over.length?`<div class="al">⚠️ Over budget: ${over.map(c=>cic(c)+" "+esc(c)+" (+"+fm(sp[c]-S.bud[c])+")").join(", ")}</div>`:"";
 const A=cur&&tb,hv=A?left:net,used=A?Math.min(Math.max((ex+rs[1])/tb*100,0),100):0,
 sub=A?`${fm(Math.max(left,0)/dl)} / day for ${dl} day${dl>1?"s":""} left`:(inc?`Savings rate ${Math.round(net/inc*100)}%`:"No income recorded yet");
 h+=bkDue()?`<div class="al">Your data is only stored on this device and hasn't been backed up for a while.<div style="margin-top:8px"><button onclick="expJ()">Back up now</button> <button onclick="bkLater()">Later</button></div></div>`:"";
