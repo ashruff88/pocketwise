@@ -100,7 +100,10 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 .pe{color:var(--out);font-size:13px;margin:8px 0 0}.pe:empty{display:none}
 .sf{display:flex;gap:10px;margin-top:12px;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--cd);padding:10px 0 calc(18px + env(safe-area-inset-bottom,0px))}.sf .big{flex:1;padding:14px;font-size:15px;border-radius:14px}.sf .dbtn{color:var(--out);border-color:transparent;background:color-mix(in srgb,var(--out) 10%,transparent);border-radius:14px;padding:0 18px}
 .mrow{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border:0;border-top:1px solid var(--bd);border-radius:0;background:none;padding:14px 2px}.mrow:first-of-type{border-top:0}
-.mrow b{display:block;font-size:15px}.mrow small{color:var(--mu)}.mrow i{font-style:normal;color:var(--mu);font-size:22px}.mrow.on b{color:var(--ac)}
+.mrow b{display:block;font-size:15px}.mrow small{color:var(--mu)}.mrow i{font-style:normal;color:var(--mu);font-size:22px}.mrow{padding:14px 8px}
+.mrow.on{background:color-mix(in srgb,var(--ac) 9%,transparent);color:var(--tx);border-radius:14px;border-top-color:transparent}.mrow.on+.mrow{border-top-color:transparent}
+.mrow.on b{color:var(--ac)}.mrow.on small{color:color-mix(in srgb,var(--ac) 65%,var(--mu))}.mrow.on>i:last-child{color:var(--ac)}
+.mrow.on .mi{background:var(--ac);color:var(--cd)}
 .mrow>span{flex:1;min-width:0}.mrow .mi{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac);margin-right:12px;flex:none;font-size:0}.mi svg{min-width:0;width:20px;height:20px}
 #nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}#nav svg{min-width:0;width:17px;height:17px;flex:none}
 
@@ -200,6 +203,8 @@ button.p,.lk{white-space:nowrap}
 .dud.now{background:var(--wn);border-color:var(--wn)}.dud.now small,.dud.now b{color:#fff}
 .dun{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dun small{color:var(--mu);font-weight:400;font-size:12.5px}
 .dur>b{white-space:nowrap;font-size:14.5px}.dum{padding:8px 0 6px;border-top:1px solid color-mix(in srgb,var(--wn) 18%,var(--bd));color:var(--mu);font-size:13px;text-align:center}
+.yt{width:100%;border-collapse:collapse;font-size:13.5px}.yt th{font-weight:600;color:var(--mu);text-align:right;padding:0 0 8px;font-size:12px}.yt td{padding:9px 0;text-align:right;border-top:1px solid var(--bd);white-space:nowrap}.yt td:first-child,.yt th:first-child{text-align:left}.yt .tot td{font-weight:700;border-top:2px solid var(--bd)}
+.w{overflow-x:clip}
 .dsum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;min-height:24px}.dsum::-webkit-details-marker{display:none}.dsum::after{content:"\203A";font-size:18px;line-height:1;transition:transform .2s;letter-spacing:0}details[open]>.dsum::after{transform:rotate(90deg)}
 .ft .ib{top:10px;right:12px}.ft:not([open]) .ib{display:none}
 body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -218,7 +223,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </details>
-<p class="ver">Version 7.5 (Build 031226)</p>
+<p class="ver">Version 7.7 (Build 031226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
@@ -345,7 +350,7 @@ for(let m=1;m<=12;m++){const l=mt(y+"-"+pad(m)),i=sum(l.filter(x=>x.t=="i")),e=s
 const sp=bySum(mt(y),"e"),cs=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]),net=ti-te;
 return`<p class="mu" style="margin-top:0">Showing ${y}. Change the period to switch year.</p><div class="k hero"><small>Net savings</small><b class="${net<0?"neg":""}">${fm(net)}</b><div class="hs">${ti?"Savings rate "+Math.round(net/ti*100)+"% · ":""}Avg monthly spend ${fm(nm?te/nm:0)}</div><div class="hm"><div><span>Income</span><b>${fm(ti)}</b></div><div><span>Expenses</span><b>${fm(te)}</b></div><div><span>Active months</span><b>${nm}</b></div></div></div>
 <div class="card sc"><h2>${y} at a glance</h2>${(()=>{const mx=Math.max(1,...rows.map(r=>Math.max(r[1],r[2])));return`<svg viewBox="0 0 380 150" class="ch"><defs><linearGradient id="yi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--in)"/><stop offset="1" style="stop-color:var(--in);stop-opacity:.6"/></linearGradient><linearGradient id="yo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--out)"/><stop offset="1" style="stop-color:var(--out);stop-opacity:.6"/></linearGradient></defs><line x1="0" x2="380" y1="125" y2="125" stroke="var(--bd)"/>${rows.map(r=>{const x=r[0]*31.5-27,hi=r[1]?Math.max(r[1]/mx*105,4):0,he=r[2]?Math.max(r[2]/mx*105,4):0;return`<g onclick="pickM('${y}-${pad(r[0])}');tab='dash';render()" style="cursor:pointer">${hi?`<rect x="${x}" y="${125-hi}" width="9" height="${hi}" rx="${Math.min(4.5,hi/2)}" fill="url(#yi)"/>`:""}${he?`<rect x="${x+11}" y="${125-he}" width="9" height="${he}" rx="${Math.min(4.5,he/2)}" fill="url(#yo)"/>`:""}<text x="${x+10}" y="142" text-anchor="middle" font-size="9" fill="var(--mu)">${MN[r[0]-1][0]}</text></g>`}).join("")}</svg>`})()}</div>
-<div class="card sc"><h2>${y} by month</h2><table style="width:100%;border-collapse:collapse;min-width:420px"><tr class="mu" style="text-align:right"><th style="text-align:left">Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr>${rows.map(r=>`<tr style="text-align:right;border-top:1px solid var(--bd)"><td style="text-align:left;padding:6px 0">${MN[r[0]-1]}</td><td class="in">${fm(r[1])}</td><td class="out">${fm(r[2])}</td><td class="${r[1]<r[2]?"out":""}">${fm(r[1]-r[2])}</td></tr>`).join("")}<tr style="text-align:right;font-weight:600;border-top:2px solid var(--bd)"><td style="text-align:left;padding:6px 0">Total</td><td>${fm(ti)}</td><td>${fm(te)}</td><td>${fm(net)}</td></tr></table></div>
+<div class="card sc"><h2>${y} by month <small class="mu">&mdash; RM</small></h2><table class="yt"><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr>${rows.map(r=>`<tr><td>${MN[r[0]-1]}</td><td class="in">${fm(r[1]).replace('RM ','')}</td><td class="out">${fm(r[2]).replace('RM ','')}</td><td class="${r[1]<r[2]?"out":""}">${fm(r[1]-r[2]).replace('RM ','')}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td>${fm(ti).replace('RM ','')}</td><td>${fm(te).replace('RM ','')}</td><td>${fm(net).replace('RM ','')}</td></tr></table></div>
 <div class="card"><h2>${y} spending by category</h2>${cs.length?cs.map(c=>`<div style="margin-bottom:9px"><div class="r" style="border:0;padding:0"><span>${cic(c)} ${esc(c)}</span><span>${fm(sp[c])} <small>${Math.round(sp[c]/te*100)}%</small></span></div><div class="bar"><i style="width:${sp[c]/te*100}%"></i></div></div>`).join(""):`<span class="mu">No expenses recorded this year.</span>`}</div>`}
 // actions
 function stype(v){if(v=='t'&&S.acc.length<2){alert('Add at least two accounts in the Accounts tab first.');$('#st').value=SF.t;return}SF.t=v;const t=v=='t';$('#scw').style.display=t?'none':'';$('#sf1').style.display=$('#sf2').style.display=t?'':'none';$('#lbx').style.display=t?'none':'';if(!t)$('#sc').innerHTML=opts(v)}
