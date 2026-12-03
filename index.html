@@ -110,6 +110,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar
 .mrow.on .mi{background:var(--ac);color:var(--cd)}
 .mrow>span{flex:1;min-width:0}.mrow .mi{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac);margin-right:12px;flex:none;font-size:0}.mi svg{min-width:0;width:20px;height:20px}
 #nav button{padding-left:8px;padding-right:8px;display:inline-flex;align-items:center;justify-content:center;gap:5px}#nav svg{min-width:0;width:17px;height:17px;flex:none}
+@media(min-width:701px){#nav button{font-size:13.5px;padding:9px 7px;gap:4px}#nav svg{width:15px;height:15px}}@media(min-width:701px) and (max-width:1180px){#nav svg{display:none}}@media(min-width:701px) and (max-width:800px){#nav button{font-size:12.5px;padding:9px 5px}}
 
 .ins{margin:0;padding-left:18px;line-height:1.7}.ins li::marker{color:var(--ac)}.ins b.out{color:var(--out)}.ins b.in{color:var(--in)}
 .dh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:14px 0 4px}.dh:first-child{padding-top:0}.dh+.r{border-top:0}
@@ -235,7 +236,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 <input type="file" id="impc" accept=".csv" hidden onchange="impC(this)"><input type="file" id="imp" accept=".json" hidden onchange="impJ(this)">
 <p class="fn" id="stor"></p><p class="fn" id="gst"></p>
 </details>
-<p class="ver">Version 8.0 (Build 031226)</p>
+<p class="ver">Version 8.1 (Build 031226)</p>
 </div>
 <script>
 const CI0=["Salary","Bonus","Other income"],
